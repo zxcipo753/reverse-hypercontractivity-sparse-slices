@@ -1,0 +1,25 @@
+name = "SliceRevHyper"
+defaultTargets = ["SliceRevHyper", "SliceRevSolution"]
+moreLeanArgs = ["-j", "4"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "SliceRevHyper"
+[lean_lib.leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "SliceRevChallenge"
+
+[[lean_lib]]
+name = "SliceRevSolution"
+[lean_lib.leanOptions]
+warningAsError = true

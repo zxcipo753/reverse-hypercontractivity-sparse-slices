@@ -1,0 +1,42 @@
+{
+  "challenge_module": "SliceRevChallenge",
+  "solution_module": "SliceRevSolution",
+  "theorem_names": [
+    "SliceRevHyper.Law.uniform_sum",
+    "SliceRevHyper.Law.twoPoint_pos",
+    "SliceRevHyper.Law.twoPoint_sum",
+    "SliceRevHyper.RevGenerator.resampling_valid",
+    "SliceRevHyper.measurable_powerEntropyCost_Iio",
+    "SliceRevHyper.differential_ineq_bound",
+    "SliceRevHyper.revHyperTime_le_integral_cost",
+    "SliceRevHyper.rhoStar_mem_feasibleSet",
+    "SliceRevHyper.integratedCostI_gt_tau",
+    "SliceRevHyper.slice_nonempty",
+    "SliceRevHyper.avoidSlice_nonempty",
+    "SliceRevHyper.coAlphabet_nonempty",
+    "SliceRevHyper.permSlice_card",
+    "SliceRevHyper.sliceGen_valid",
+    "SliceRevHyper.sliceGenAvoid_valid",
+    "SliceRevHyper.existsAvoidPair",
+    "SliceRevHyper.bCoeff_eq_any",
+    "SliceRevHyper.sliceGen_poincare",
+    "SliceRevHyper.sliceGen_indicator_eigen",
+    "SliceRevHyper.sliceGen_rank_one_time_eq",
+    "SliceRevHyper.slice_cost_indicator_lower",
+    "SliceRevHyper.thm_slice",
+    "SliceRevHyper.thm_cost",
+    "SliceRevHyper.lem_scalar",
+    "SliceRevHyper.lem_rare",
+    "SliceRevHyper.prop_one",
+    "SliceRevHyper.lem_extend",
+    "SliceRevHyper.lem_B",
+    "SliceRevHyper.prop_upper",
+    "SliceRevHyper.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

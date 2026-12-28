@@ -1,0 +1,179 @@
+version: v0.4
+project:
+  name: Reverse hypercontractivity on sparse slices
+  description: >-
+    On the uniform k-subsets of n labels, let each unordered pair exchange
+    at rate 1/n. For fixed real orders q < p < 1, the reverse
+    hypercontractivity time is the infimum of nonnegative times at which
+    the output q-mean dominates the initial p-mean for every strictly
+    positive input.
+    Order zero means the geometric mean. For 1 ≤ k ≤ n/2 the time is at
+    most τ/(1 − 2(k − 1)/n), where τ is the sharp resampling time uniform
+    over finite full-support laws. As k/n tends to zero the error from τ is
+    O(k/n), with no restriction on k²/n. At conjugacy (1 − p)(1 − q) = 1,
+    τ = −log(1 − p) is also a lower bound. Otherwise the rank-one
+    threshold falls short of τ by order 1/n for n ≥ 2. A scalar correlation test,
+    rare-event bounds and a one-element heat-kernel coupling connect the
+    resampling and slice problems. The slice satisfies the Poincaré inequality
+    with constant one, sharp for 0 < k < n. For 1 ≤ k ≤ n/2 the optimal
+    power-entropy cost over all positive nonconstant inputs admits a
+    harmonic upper bound and differs from a scalar supremum by O(k/n)
+    uniformly over [q,p]. Its integral bounds the threshold and converges
+    as k/n tends to zero with the same error to a limit strictly larger
+    than τ, even for intervals containing zero. The constants depend on p and q.
+  url: https://github.com/zxcipo753/reverse-hypercontractivity-sparse-slices
+  license: MIT
+  authors:
+    - name: Peiwei Wu
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  responsible_maintainers:
+    - name: Peiwei Wu
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author:
+    name: Qian Peng
+    email: qianpeng@student.unimelb.edu.au
+
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60J27, 60J35, 05C81, 47D07]
+
+sources:
+  - type: paper
+    title: Reverse hypercontractivity on sparse slices
+    authors: [Peiwei Wu, Qian Peng]
+    id: "doi:10.5281/zenodo.25701360"
+    location: "Zenodo v1.0.0, December 28, 2026, §§1–5, https://doi.org/10.5281/zenodo.25701360"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorems 1–2, Lemmas 3–4, Proposition 5, Lemmas 6–7 and Proposition 8.
+      The README follows comparator.json through the supporting results and
+      the combined statement. The manuscript SHA-256 in the companion scope
+      record is ec373024ebce54eb41c0968056cdc468f40cb19c89e99510085c9e7e0d277454.
+      Lemma 6 uses k for the lower rank i − 1. Proposition 8 includes the
+      exact cost at zero from its proof. The general integrated comparison
+      requires pointwise finite cost and interval integrability of its real
+      values. Both are established for the stated slice range.
+  - type: paper
+    title: Deletion packing to exponential accuracy and sharp reverse hypercontractivity
+    authors: [T. Correia]
+    id: "doi:10.5281/zenodo.25260786"
+    location: "Zenodo v2.0, December 16, 2026, §§4–5, Theorems 2–3"
+    relationship: adapts
+    note: >-
+      T. Correia (Tomás Correia) determines the resampling threshold by
+      the least mass m and gives the sharp uniform correlation and a
+      first-order correction with O(m²) remainder. Wu and Peng §§2–3
+      prove the estimates needed here directly, testing both sides of
+      one without dual reorientation, and transfer the uniform constant
+      to dependent sampling without replacement. For m = 1/n the
+      nonconjugate time estimate recovers the order of the correction.
+      The exact least-mass formula, expansion and product theorem are
+      outside the comparison.
+  - type: paper
+    title: On reverse hypercontractivity
+    authors: [E. Mossel, K. Oleszkiewicz, A. Sen]
+    id: "doi:10.1007/s00039-013-0229-4"
+    location: "Geometric and Functional Analysis 23 (2013), 1062–1097. Numbering from arXiv:1108.1210v5, Definition 1.3 and results 1.10–1.12"
+    relationship: adapts
+    note: >-
+      The fixed log-Sobolev constant yields a sufficient reverse time.
+      The selected differential comparison allows an integrable
+      order-dependent majorant. The simple-semigroup proof tests a
+      prescribed correlation. Lemma 3 optimizes the scalar test.
+      Both arguments are developed here for finite laws. The product
+      estimates and the general log-Sobolev implication are background.
+  - type: paper
+    title: Dispersion bound for the Wyner–Ahlswede–Körner network via a semigroup method on types
+    authors: [J. Liu]
+    id: "doi:10.1109/TIT.2020.3041791"
+    location: "IEEE Transactions on Information Theory 67 (2021), 869–885. See also arXiv:1805.03367v2, Appendix VI.A–B, (100), (103), (106)"
+    relationship: background
+    note: >-
+      Projection from permutations gives a sufficient time on type classes.
+      The binary case is a slice. The displayed preprint generator sums
+      over ordered pairs. The slice proof here uses consecutive ranks.
+  - type: paper
+    title: A sharp log-Sobolev inequality for the multislice
+    authors: [J. Salez]
+    id: "doi:10.5802/ahl.99"
+    location: "Annales Henri Lebesgue 4 (2021), 1143–1161, Remark 1.2, (1.3)–(1.4) and Lemma 1.3"
+    relationship: independently-proves
+    note: >-
+      This relationship concerns only the binary Poincaré result at
+      rate 1/n. The slice proof uses exchange differences and the
+      centered membership indicator. Salez's modified log-Sobolev bound
+      and the general multislice results are background for §1.3.
+
+related_formalizations:
+  - id: "https://github.com/zxcipo753/reverse-hypercontractivity-sparse-slices/releases/download/v1.0.0/slice-reverse-hypercontractivity-lean4-v1.0.0.tar"
+    relationship: builds-on
+    note: >-
+      This repository contains the authors' Lean 4 companion proof sources
+      ported to public modules. Of the 30 selections, 22 are named roots
+      in the companion and eight name proofs previously inside constructions.
+      The Challenge repeats concrete definitions and selected types with
+      direct Mathlib imports. The Solution re-exports the proof development.
+      The original verification reports cover the earlier sources.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: >-
+    Peiwei Wu and Qian Peng credit both systems with proof exploration,
+    Lean formalization, verification scripting and manuscript drafting.
+    The original account gives no model versions or finer division of tasks.
+    Codex also prepared the module port, term proofs in statement types,
+    Challenge and Solution, configuration, metadata, README and static
+    checks, and subsequently reviewed the statements and source accounts.
+
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    Peiwei Wu and Qian Peng report reviewing the manuscript and original
+    formalization scope. Codex compared all 30 selected statements and
+    their definitions with the proof sources, manuscript and companion
+    in a static pre-submission review. A separate unsandboxed run of the
+    port reports successful builds, Comparator exit zero and acceptance
+    by six kernels. Its log contains no commit identifier. No independent
+    human review of the port, protected verification, Palomar review or
+    registration is claimed.
+
+scope:
+  included: >-
+    The module SliceRevHyper.Main contains thm_slice, thm_cost, lem_scalar,
+    lem_rare, prop_one, lem_extend, lem_B, prop_upper and the joint theorem
+    main. The comparison selects these nine declarations and 21 supporting
+    results covering weights, rank preservation,
+    generator validity, nonempty state spaces, the deleted pair,
+    feasibility, spectral estimates, rank one,
+    measurability, integration, the indicator lower bound and strict separation.
+    The README gives the map in comparison order.
+  conventions: >-
+    Positive real inputs, full-support finite laws, geometric mean at order
+    zero, transpositions at rate 1/n even after deleting labels, and extended
+    nonnegative real time and cost. An empty time set gives infinity. The
+    singleton cost is zero. The time estimates concern 1 ≤ k ≤ n/2, while
+    Poincaré holds for all k ≤ n. Lemmas 3 and 7 quantify over state spaces
+    in Type. The general finite-generator comparison uses Type*.
+  excluded: >-
+    Section 1.3 as a literature claim, the general closed-endpoint remark,
+    the diagonal small-time sharpness remark in Section 3, concluding remarks,
+    and the separate finite and numerical checks in verify.py. The general
+    least-atom expansion and arbitrary product channels are also excluded.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+  license_scope: >-
+    MIT covers this repository snapshot. The Zenodo release is distributed
+    under CC BY 4.0. Cited works and dependencies retain their own terms.
+known_gaps:
+  - The sparse estimate does not determine the dense limit or the exact finite optimizers at general ranks.
+  - Rank-one sharpness does not settle the error for growing ranks.
+  - Strict separation concerns the limiting times. Restricting the differential inequality to previously smoothed inputs is a separate problem.
+  - The general integral bound using the cost itself requires pointwise finiteness on the closed interval as well as integrability of the real values. Both are proved for the stated slices.
+  - The literature comparisons are limited to the cited results. Novelty and priority are undetermined.
