@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the accompanying preprint when using this verification program."
+title: "Reverse hypercontractivity on sparse slices"
+version: "1.0.0"
+repository-code: "https://github.com/zxcipo753/reverse-hypercontractivity-sparse-slices"
+date-released: "2026-12-28"
+authors:
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - given-names: Qian
+    family-names: Peng
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: qianpeng@student.unimelb.edu.au
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+keywords:
+  - reverse hypercontractivity
+  - Bernoulli-Laplace diffusion
+  - Johnson graph
+  - exclusion process
+  - power-entropy inequalities
+preferred-citation:
+  type: unpublished
+  title: "Reverse hypercontractivity on sparse slices"
+  year: 2026
+  date-published: "2026-12-28"
+  authors:
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - given-names: Qian
+      family-names: Peng
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: qianpeng@student.unimelb.edu.au

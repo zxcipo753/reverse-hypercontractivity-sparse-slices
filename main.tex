@@ -1,0 +1,928 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\hypersetup{pdftitle={Reverse hypercontractivity on sparse slices},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Bernoulli--Laplace exchange and power-entropy inequalities}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Om}{\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\rhot}{\rho_*}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\title{Reverse hypercontractivity on sparse slices}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider the uniform walk on \(k\)-subsets of \([n]\) in which each
+transposition rings at rate \(1/n\). For every fixed pair of finite real
+orders \(q<p<1\), we determine the reverse hypercontractivity time up to
+\(O_{p,q}(k/n)\) as \(k/n\to0\), with \(1\le k\le n/2\). Its limit is
+the sharp uniform time for independent resampling of a single coordinate.
+We construct a coupling of the heat kernels at consecutive ranks by
+specifying the joint law of the two added elements. The construction
+works even when \(k^2/n\) diverges. We also determine, to the same
+order of accuracy, the time obtained by integrating the optimal
+power-entropy inequality valid for every positive input at each
+exponent. Its limit is strictly larger for every such pair, including
+intervals containing zero.
+\end{abstract}
+
+\section{Introduction}
+
+How long must a random exchange walk run before it raises the
+\(q\)-mean of every positive function to at least its initial \(p\)-mean?
+On the slice, observing a single label already gives a necessary time.
+The label is present with probability \(k/n\), and its presence evolves
+exactly by resampling. The issue is whether a function of the entire
+set can force a substantially longer time. We show that the extra time
+is at most of order \(k/n\) in the sparse regime.
+
+Write \(\Om_{n,k}=\{S\subseteq[n]:|S|=k\}\) and give it the uniform
+law. Throughout the slice results we assume \(1\le k\le n/2\), using
+complementation for larger ranks. For a transposition \(S_{xy}\)
+acting on functions by interchanging labels \(x,y\), put
+\begin{equation}\label{eq:generator}
+ \LL_k=\frac1n\sum_{1\le x<y\le n}(I-S_{xy}),\qquad
+ P_{k,t}=\exp(-t\LL_k).
+\end{equation}
+The spectral gap is one, as we verify in Section~\ref{sec:extension}.
+If \(K\) exchanges a uniform member with a uniform nonmember, then
+\(\LL_k=a(I-K)\) with \(a=k(n-k)/n\). Thus one unit of our time
+corresponds to \(a\) units for the rate-one exchange walk.
+
+For a finite law \(\pi\) of full support, write \(\pi f\) for expectation.
+For \(f>0\) define
+\[
+ M_r(f)=(\pi f^r)^{1/r}\quad(r\ne0),\qquad
+ M_0(f)=\exp(\pi\log f).
+\]
+All logarithms are natural. For a reversible Markov semigroup
+\(H_t=e^{-tL}\) with stationary law \(\pi\), and finite \(q<p<1\), let
+\begin{equation}\label{eq:time}
+ T^-_{p,q}(L)=\inf\{t\ge0:M_q(H_tf)\ge M_p(f)\ \text{for every }f>0\}.
+\end{equation}
+We use \(\inf\varnothing=+\infty\) for an empty set of times.
+Stationary averaging increases \(M_q\) by Jensen's inequality, so a
+nonempty set of admissible times is an upper interval. Continuity
+includes its left endpoint. A singleton has threshold zero.
+
+\subsection{The slice threshold}
+For \(x>0\) and \(r<1\) define
+\[
+ F_r(x)=
+ \begin{cases}(x^r-1)/r,&r\ne0,\\ \log x,&r=0,\end{cases}
+ \qquad \Psi_r(x)=x-1-F_r(x).
+\]
+For \(\rho\in[0,1]\) put \(\Delta_\rho(x)=
+\Psi_p(x)-\Psi_q(1+\rho(x-1))\). The constants in the answer are
+\begin{equation}\label{eq:scalar}
+ \rhot=\max\{\rho\in[0,1]:\Delta_\rho(x)\ge0\ \text{for all }x>0\},
+ \qquad \tau=\tau(p,q)=-\log\rhot .
+\end{equation}
+We call the orders conjugate when \((1-p)(1-q)=1\), equivalently
+\(0<p<1\) and \(q=p/(p-1)\).
+
+\begin{theorem}[Exchange on the slice]\label{thm:slice}
+Fix finite \(q<p<1\). For every \(1\le k\le n/2\),
+\begin{equation}\label{eq:finite}
+ T^-_{p,q}(\LL_k)\le \frac{\tau}{1-2(k-1)/n}.
+\end{equation}
+As \(k/n\to0\),
+\begin{equation}\label{eq:limit}
+ T^-_{p,q}(\LL_k)=\tau+O_{p,q}(k/n).
+\end{equation}
+For conjugate orders, \(\tau=-\log(1-p)\) and
+\(T^-_{p,q}(\LL_k)\ge\tau\) at every rank in the stated range.
+For nonconjugate orders the error in \eqref{eq:limit} cannot be
+replaced uniformly by \(o(k/n)\). Already at rank one,
+\[
+ \tau-T^-_{p,q}(\LL_1)=\Theta_{p,q}(1/n).
+\]
+\end{theorem}
+
+One might try to replace a random set by \(k\) independent uniform
+labels. For \(k=\lfloor n^{2/3}\rfloor\), for instance, the probability
+that all labels are distinct is at most \(\exp(-k(k-1)/(2n))\), which
+tends to zero. Instead we add one element at a time to each endpoint
+of a heat transition. The two new labels have uniform marginals on
+different alphabets. Their dependence is confined to the intersection
+of those alphabets, where it can be compared with one-coordinate
+resampling. The comparison holds at the same time at every rank.
+
+\subsection{The cost of differentiating power means}
+Write \(\EE_L(f,g)=\pi(f Lg)\) and
+\(\Ent_\pi(h)=\pi(h\log h)-(\pi h)\log(\pi h)\).
+Define the optimal all-input cost by
+\begin{align}
+ B_r(L)&=\sup_{u>0,\ u\ {\rm nonconstant}}
+       \frac{\Ent_\pi(u^r)}{r^2[-\EE_L(u,u^{r-1})]}
+                               &&(r<1,\ r\ne0), \label{eq:cost}\\
+ B_0(L)&=\sup_{u>0,\ u\ {\rm nonconstant}}
+       \frac{\Var_\pi(\log u)}{2[-\EE_L(u,1/u)]}. &&\label{eq:costzero}
+\end{align}
+We set \(c/0=+\infty\) for \(c>0\). On a singleton the optimal cost is
+zero. For example, if \(L=0\) on two states, every nonconstant positive
+input is fixed and has zero energy. Both the time and the cost are then
+infinite. Formula~\eqref{eq:costzero} takes the limit at each fixed input.
+
+If the exponent is decreased from \(p\) to \(q\), the least time per
+unit decrease making the derivative inequality hold for every positive
+input at order \(r\) is \(B_r(L)\). Section~\ref{sec:entropy} gives the
+calculation. To describe its integral, set
+\begin{equation}\label{eq:J}
+ \psi(v)=v\log v-v+1,\qquad W_r(x)=(x-1)(1-x^{r-1}),\qquad
+ J_r(x)=\frac{\psi(x^r)}{r^2 W_r(x)}.
+\end{equation}
+At \(r=0\) replace \(\psi(x^r)/r^2\) by \((\log x)^2/2\), and at
+\(x=1\) take \(J_r(1)=1/[2(1-r)]\). Put
+\[
+ B(r)=\sup_{x>0}J_r(x),\qquad I_{p,q}=\int_q^p B(r)\dd r .
+\]
+
+\begin{theorem}[Strict loss for all-input inequalities]\label{thm:cost}
+For fixed finite \(q<p<1\), uniformly in \(r\in[q,p]\) as
+\(k/n\to0\) with \(1\le k\le n/2\),
+\begin{equation}\label{eq:uniform}
+ B_r(\LL_k)=B(r)+O_{p,q}(k/n).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:sep}
+ \int_q^p B_r(\LL_k)\dd r=I_{p,q}+O_{p,q}(k/n),
+ \qquad I_{p,q}>\tau(p,q).
+\end{equation}
+\end{theorem}
+
+For example, at \(p=1/2,\ q=-1\) the threshold tends to \(\log 2\),
+whereas integrating the best inequalities in \eqref{eq:cost} gives a
+strictly larger limit. The distinction lies in the quantifier on \(u\).
+After positive time, the inputs encountered along the heat flow lie
+in the range of the semigroup. The theorem leaves open what one can
+obtain from differential inequalities restricted to this range.
+
+\subsection{Relation to previous work}
+Gross~\cite{Gross} related hypercontractivity to logarithmic Sobolev
+inequalities by differentiating a moving power norm. Mossel,
+Oleszkiewicz and Sen~\cite{MOS} developed the corresponding reverse
+inequalities for finite Markov semigroups. For single-coordinate
+resampling and its products they obtained the sufficient time
+\(\log((1-q)/(1-p))\) and improved bounds for orders of the same sign.
+Their proof for simple semigroups uses the comparison
+\(\Delta_\rho(x)\ge0\) in the variable \(x-1\) at a prescribed correlation.
+
+Correia~\cite[Theorems 2 and 3]{Correia} determined the exact
+resampling threshold in terms of the least atom, including the sharp
+uniform correlation \(\rhot\). His first-order expansion in the least
+mass gives a stronger rank-one result than the order estimate in
+Theorem~\ref{thm:slice}. We include a direct proof of the estimates
+we use, working with both sides of \(x=1\) so that no change to dual
+orders is needed. The question here is how the resampling constant
+passes to a dependent sample without replacement.
+
+Liu~\cite{Liu} obtained reverse hypercontractivity on type classes by
+projecting random transpositions of permutations. Binary type classes
+are precisely the slices. The modified logarithmic Sobolev bound for
+the multislice in Salez~\cite{Salez}, combined with~\cite{MOS}, also
+gives a time bounded independently of \(n,k\) for fixed orders.
+Related sharp estimates concern different energies. Eriksson~\cite{Eriksson}
+studies the classical inequality for the entropy of a square, and
+Li~\cite{Li} studies the sum of conditional entropies over pairs of sites.
+Our comparison uses the optimal coefficient for each power separately.
+
+Dikstein and Hopkins~\cite{DH} proved reverse inequalities for noise
+operators on high-dimensional expanders. They also separated reverse
+hypercontractivity with a multiplicative constant from a uniform
+modified logarithmic Sobolev inequality. Here the norm comparison has
+constant one. Both times in \eqref{eq:limit} and \eqref{eq:sep} stay
+bounded, and their limiting difference is positive for each fixed pair
+of orders.
+
+\section{The resampling comparison}\label{sec:resample}
+
+Let \(\Pi f=\pi f\) denote the constant projection and write
+\(R_\rho=\Pi+\rho(I-\Pi)\). The uniform resampling problem has two
+useful tests. A small perturbation of a constant detects the spectral
+constraint. Changing the value by a fixed amount on a set of small
+mass detects the full scalar constraint.
+
+\begin{lemma}\label{lem:scalar}
+Let \(\rho_0=\sqrt{(1-p)/(1-q)}\). Then \(0<\rhot\le\rho_0<1\).
+For every finite law and every \(0\le\rho\le\rhot\),
+\begin{equation}\label{eq:resample}
+ M_q(R_\rho f)\ge M_p(f)\qquad(f>0).
+\end{equation}
+Equality \(\rhot=\rho_0\) holds exactly for conjugate orders. Otherwise
+there is a unique \(x_*\ne1\) in \((0,\infty)\) with
+\(\Delta_{\rhot}(x_*)=0\), and \(\Delta_{\rhot}''(x_*)>0\).
+\end{lemma}
+
+\begin{proof}
+For \(r<1\), \(F_r\) is increasing and concave in \(x\), since
+\(F_r'(x)=x^{r-1}\). For fixed \(x\ne1\) the integral
+\(F_r(x)=\int_0^{\log x}e^{rs}\dd s\) is strictly increasing in \(r\).
+The function \(\Psi_r\) is strictly convex with minimum zero at 1.
+Thus the feasible correlations in \eqref{eq:scalar} form a closed
+initial interval. The quotient
+\(\Psi_q(1+(x-1)/2)/\Psi_p(x)\) is bounded. At 1 this follows from
+second derivatives, at infinity from linear growth, and at zero from
+boundedness of the numerator and a positive lower bound on the
+denominator. Convexity about 1 now gives feasibility at some
+positive correlation. The second derivative at 1 gives
+\(\rho^2(1-q)\le1-p\) for every feasible \(\rho\).
+
+Normalize \(\pi f=1\) by homogeneity. Since \(\pi R_\rho f=1\),
+averaging the scalar inequality gives
+\[
+ F_q(M_q(R_\rho f))=\pi F_q(R_\rho f)
+ \ge \pi F_p(f)=F_p(M_p(f))\ge F_q(M_p(f)).
+\]
+This proves \eqref{eq:resample}, including at zero and negative orders.
+
+If \(\rho_0\) is feasible, then \(\Delta_{\rho_0}\) and its first two
+derivatives vanish at 1. Nonnegativity forces the third derivative
+\[
+ (1-p)\big[p-2-\rho_0(q-2)\big]
+\]
+to vanish as well. Writing \(a=\sqrt{1-p}\) and \(b=\sqrt{1-q}\),
+this says \((b-a)(1-ab)=0\). As \(b>a\), the orders are conjugate.
+Conversely, for conjugate orders \(\rho_0=1-p=(2-p)/(2-q)\).
+The condition \(\Delta_{\rho_0}''(x)\ge0\) reduces to
+\(1-\rho_0+\rho_0x\ge x^{\rho_0}\), which follows by concavity.
+The minimum at 1 therefore gives feasibility.
+
+Suppose now that \(\rhot<\rho_0\). Take violating points for a sequence
+of correlations decreasing to \(\rhot\) from above. Uniformly for
+\(\rho\) near \(\rhot\), the ratio
+\[
+ \frac{\Psi_q(1+\rho(x-1))}{\Psi_p(x)}
+\]
+tends to \(\rho\) at infinity and to \(\rho^2/\rho_0^2\) at 1.
+Both limits are uniformly less than 1. At zero the
+ratio tends uniformly to zero if \(p\le0\). If \(p>0\), the continuous
+extension of \(\Delta_{\rhot}\) to zero is strictly positive there.
+Indeed, its right derivative is \(-\infty\), so a zero value would
+contradict feasibility. Joint continuity then excludes a neighborhood
+of zero for all nearby correlations. A subsequence of the violating
+points thus converges to a contact \(x_*\in(0,\infty)\setminus\{1\}\).
+
+Finally, zeros of \(\Delta_{\rhot}''\) solve
+\[
+ 1-\rhot+\rhot x
+ =(\rhot/\rho_0)^{2/(2-q)} x^{(2-p)/(2-q)} .
+\]
+The right side is strictly concave, so there are at most two roots.
+Both 1 and \(x_*\) are stationary zeros of \(\Delta_{\rhot}\).
+Rolle's theorem gives a third stationary point strictly between them
+and hence two distinct zeros of the second derivative in that open
+interval. This excludes a zero of the second derivative at \(x_*\).
+A further contact would give at least four distinct zeros of the
+second derivative by the same argument.
+\end{proof}
+
+\begin{lemma}[A rare event]\label{lem:rare}
+On a two-point law with masses \(\eps,1-\eps\), validity of
+\eqref{eq:resample} for every positive input requires
+\(\rho\le\rho_0\) and, as \(\eps\downarrow0\),
+\(\rho\le\rhot+O_{p,q}(\eps)\).
+\end{lemma}
+
+\begin{proof}
+For a nonzero centered \(v\),
+\(M_r(1+zv)=1+(r-1)z^2\pi(v^2)/2+O(z^3)\).
+Replacing \(z\) by \(\rho z\) on the output side gives the first
+bound, which also suffices in the conjugate case.
+
+For the other case let \(f\) take values \(x,1\), with \(x\) on the
+rare point. Expansion at \(\eps=0\) gives
+\begin{align*}
+ M_p(f)&=1+\eps F_p(x)+O(\eps^2),\\
+ M_q(R_\rho f)&=1+\eps\big[x-1-\Psi_q(1+\rho(x-1))\big]+O(\eps^2).
+\end{align*}
+Indeed the common value after resampling is \(1+(1-\rho)\eps(x-1)\),
+and the rare value is this plus \(\rho(x-1)\). The expansions hold
+also for the geometric mean, with uniform remainders for fixed \(x\)
+and \(\rho\) near \(\rhot\). The difference of the means is therefore
+\(\eps\Delta_\rho(x)+O(\eps^2)\). At \(x=x_*\) the linear coefficient
+vanishes at \(\rhot\), with
+\[
+ -\partial_\rho\Delta_\rho(x_*)\big|_{\rho=\rhot}
+ =(x_*-1)\big[1-(1+\rhot(x_*-1))^{q-1}\big]>0 .
+\]
+Taking \(\rho=\rhot+C\eps\) for a sufficiently large fixed \(C\)
+violates \eqref{eq:resample} for all sufficiently small \(\eps\).
+Larger correlations also fail since \(R_\sigma R_\rho=R_{\sigma\rho}\)
+and stationary averaging increases \(M_q\).
+\end{proof}
+
+\subsection{The size of the rank-one error}
+
+At rank one, \(\LL_1=I-\Pi\) on the uniform \(n\)-point space.
+The preceding lemmas give \(\tau-O_{p,q}(1/n)\le T^-_{p,q}(\LL_1)
+\le\tau\), with equality to \(\tau\) for conjugate orders. The next
+argument shows directly why there is room to increase the correlation
+in the other case.
+
+\begin{proposition}\label{prop:one}
+If \((1-p)(1-q)\ne1\), there is a constant \(c=c(p,q)>0\)
+such that \(R_{\rhot+c/n}\) satisfies \eqref{eq:resample} on the
+uniform \(n\)-point space for all \(n\ge2\). In particular,
+\(\tau-T^-_{p,q}(\LL_1)=\Theta_{p,q}(1/n)\).
+\end{proposition}
+
+\begin{proof}
+Take \(\pi f=1\), put \(h=M_p(f)\le1\), and let
+\(D=\pi\Psi_p(f)=-F_p(h)\). The available margin is
+\begin{equation}\label{eq:margin}
+ \pi F_q(R_{\rhot}f)-F_q(h)
+ =\pi\Delta_{\rhot}(f)+F_p(h)-F_q(h).
+\end{equation}
+For \(0<h\le1\) there is a constant \(c_1>0\) such that
+\[
+ F_p(h)-F_q(h)\ge c_1 D\min\{D,1\}.
+\]
+Near 1 the left side is asymptotic to \((p-q)(1-h)^2/2\) and
+\(D\sim1-h\). As \(h\downarrow0\), if \(p>0\) then \(D\to1/p\)
+and the difference has a positive or infinite limit. If \(p\le0\),
+then \(-F_q(h)/D\to\infty\). Strict positivity and continuity cover
+the remaining compact interval.
+
+Since \(\Delta_{\rhot}''(1)>0\), we have
+\(\Delta_{\rhot}\ge c_2\Psi_p\) on a fixed neighborhood of 1.
+If all values lie there, the first term in \eqref{eq:margin} is at
+least \(c_2D\). Otherwise \(\Psi_p\) is bounded below by a positive
+constant at some coordinate, giving \(D\ge c_3/n\). In both cases
+the margin is at least \(c_4D/n\).
+
+Fix \(\rho_1\in(\rhot,1)\). Uniformly for \(\rhot\le\rho\le\rho_1\),
+\[
+ 0\le\partial_\rho\Psi_q(1+\rho(x-1))
+ =(x-1)\big[1-(1+\rho(x-1))^{q-1}\big]\le C\Psi_p(x).
+\]
+The middle expression is bounded near zero, quadratic at 1 and
+\(O(x)\) at infinity, which proves the comparison. Thus increasing
+\(\rho\) by \(c/n\) costs at most \(CcD/n\) in \eqref{eq:margin}.
+Choose \(c\) with \(Cc<c_4\) and \(\rhot+c/2\le\rho_1\).
+Taking negative logarithms and using Lemma~\ref{lem:rare} with
+\(\eps=1/n\) proves the assertion.
+\end{proof}
+
+\section{Extending the slice heat kernel}\label{sec:extension}
+
+Suppose that \(A,B\) are the endpoints of a stationary heat transition
+at rank \(i-1\). To extend this transition to rank \(i\), we need
+labels \(x\notin A\) and \(y\notin B\). Adding them independently
+would average out all information about the two marks. At rank one,
+for example, this would give independent endpoints at every time.
+We recover the missing term by writing it as a sum of products of
+differences on the common alphabet.
+
+\subsection{The conditional transition}
+Fix \(1\le k\le n/2\), \(1\le i\le k\) and \(t>0\). Use
+\eqref{eq:generator} at every rank, with \(P_{0,t}=I\) on the
+singleton \(\{\varnothing\}\). A superscript \((-uv)\) means that
+the labels \(u,v\) are deleted and the sum runs over the remaining
+transpositions, still with denominator \(n\). Write
+\[
+ m=n-i+1,\qquad D_A=[n]\setminus A,\qquad
+ C=D_A\cap D_B,\qquad c=|C|
+\]
+for \(A,B\in\Om_{n,i-1}\). We have \(c\ge n-2i+2\ge2\).
+Choose any distinct \(u,v\in C\) and define
+\begin{equation}\label{eq:b}
+ b_{AB}=e^{-t}\frac{P^{(-uv)}_{i-1,t}(A,B)}{P_{i-1,t}(A,B)} .
+\end{equation}
+The denominator is positive by connectivity and \(t>0\). Permutations
+fixing \(A,B\) pointwise show that the choice of the deleted pair
+does not matter. At time zero we have no need to form this ratio.
+
+\begin{lemma}[One-element extension]\label{lem:extend}
+The matrix with rows \(x\in D_A\) and columns \(y\in D_B\) given by
+\begin{equation}\label{eq:T}
+ T_{AB}(x,y)=\frac1m+
+ \frac{b_{AB}}m\ind_{\{x,y\in C\}}\big(c\ind_{\{x=y\}}-1\big)
+\end{equation}
+is doubly stochastic, and
+\begin{equation}\label{eq:bound}
+ 0\le b_{AB}\le \exp\big(-t(1-2(i-1)/n)\big).
+\end{equation}
+Let \(A\) be uniform and \(B\) have conditional law
+\(P_{i-1,t}(A,\cdot)\). With \(f_A(x)=f(A\cup\{x\})\), we have
+\begin{equation}\label{eq:extend}
+ \ip{f}{P_{i,t}g}_{i}
+   =\E_{A,B}\ip{f_A}{T_{AB}g_B}_{D_A}
+\end{equation}
+for all functions on \(\Om_{n,i}\). Inner products use the uniform
+probability on the indicated space.
+\end{lemma}
+
+\begin{proof}
+First we calculate the contribution from adding independent uniform
+labels. Let \(Uf(A)=m^{-1}\sum_{x\in D_A}f_A(x)\). The adjoint \(U^*\)
+deletes a uniform element of an \(i\)-set. Equivariance under
+transpositions gives \(UP_{i,t}=P_{i-1,t}U\). The diagonal entries of
+\(U^*U\) are \(1/m\) and each exchange neighbor has entry \(1/(im)\),
+so
+\[
+ U^*U=I-\frac{n}{im}\LL_i .
+\]
+Thus the constant term of \eqref{eq:T} contributes
+\[
+ \ip{Uf}{P_{i-1,t}Ug}_{i-1}
+ =\ip{f}{P_{i,t}g}_i-\frac{n}{im}\ip{f}{\LL_i P_{i,t}g}_i .
+\]
+
+To recover the subtracted term put
+\(\nabla_{uv}f(A)=f_A(u)-f_A(v)\) on sets avoiding \(u,v\).
+The generators satisfy
+\begin{equation}\label{eq:grad}
+ \nabla_{uv}\LL_i=(I+\LL_{i-1}^{(-uv)})\nabla_{uv}.
+\end{equation}
+Indeed, the transpositions avoiding \(u,v\) give the smaller generator.
+Before division by \(n\), the transposition of \(u,v\) contributes
+twice the difference. For each remaining label \(z\), the two terms
+from interchanging \(z\) with \(u\) and with \(v\) together contribute
+one difference. The two extra evaluations cancel at the common set
+\(A\cup\{z\}\) if \(z\notin A\), and at
+\((A\setminus\{z\})\cup\{u,v\}\) if \(z\in A\).
+The total coefficient is \((2+n-2)/n=1\).
+
+Exponentiating \eqref{eq:grad} gives
+\(\nabla_{uv}P_{i,t}=e^{-t}P^{(-uv)}_{i-1,t}\nabla_{uv}\).
+In the Dirichlet form the two orientations of each exchange cancel
+the factor \(1/2\). Hence
+\[
+ \ip{f}{\LL_iP_{i,t}g}_i
+ =\frac{e^{-t}}{n\binom ni}
+   \sum_{u<v}\ \sum_{\substack{A,B\in\Om_{n,i-1}\\
+                       (A\cup B)\cap\{u,v\}=\varnothing}}
+   \nabla_{uv}f(A)\, P^{(-uv)}_{i-1,t}(A,B)\,\nabla_{uv}g(B).
+\]
+Multiplying by \(n/(im)\) and using
+\(i\binom ni=m\binom n{i-1}\) leaves the prefactor
+\(e^{-t}/(m^2\binom n{i-1})\). For fixed \(A,B\) the deleted
+probability is constant over the pairs in \(C\), and
+\[
+ \sum_{\substack{u<v\\u,v\in C}}\nabla_{uv}f(A)\nabla_{uv}g(B)
+ =c\sum_{x\in C}f_A(x)g_B(x)
+    -\Big(\sum_{x\in C}f_A(x)\Big)\Big(\sum_{y\in C}g_B(y)\Big).
+\]
+Substitution of \eqref{eq:b} identifies precisely the correction
+term in \eqref{eq:T}, proving \eqref{eq:extend}.
+
+Finally, a set avoiding \(u,v\) exits that family at rate \(2(i-1)/n\).
+The positive generator killed on exit is therefore
+\(\LL_{i-1}^{(-uv)}+(2(i-1)/n)I\). Counting just the paths that
+stay in the family gives
+\[
+ P_{i-1,t}(A,B)\ge e^{-2(i-1)t/n}P^{(-uv)}_{i-1,t}(A,B).
+\]
+This proves \eqref{eq:bound}. The correction in \eqref{eq:T} has
+zero row and column sums, and the smallest entry is
+\((1-b_{AB})/m\ge0\).
+\end{proof}
+
+For \(A=B\), the two return probabilities in \eqref{eq:b} have
+initial derivatives differing by \(2(i-1)/n\), the exit rate above.
+Thus \(b_{AA}=1-(1-2(i-1)/n)t+O_{n,i}(t^2)\) as \(t\downarrow0\).
+The exponent in \eqref{eq:bound} cannot be increased in a bound of
+this form valid for all \(A,B,t>0\).
+
+\subsection{From conditional means to the full slice}
+
+We use two consequences of concavity. First, if \(0<b_{AB}\le\rho\le1\),
+replace \(b_{AB}\) in \eqref{eq:T} by \(b_{AB}/\rho\) to obtain a
+doubly stochastic matrix \(V\). Since its columns sum to one,
+\(T_{AB}=R_\rho V\), where resampling is on \(D_A\).
+The same factorization works for \(b_{AB}=0\) and \(\rho>0\).
+For \(\rho=\rhot\), Lemma~\ref{lem:scalar} and Jensen's inequality
+then imply, whenever \(b_{AB}\le\rhot\),
+\begin{equation}\label{eq:fiber}
+ M_q^{D_A}(T_{AB}g_B)\ge M_p^{D_A}(Vg_B)
+                        \ge M_p^{D_B}(g_B).
+\end{equation}
+
+Second, for \(r<1\) the map \(z\mapsto M_r(z)\) is concave on positive
+vectors. For \(r\ne0\) its second derivative in direction \(v\) is
+\[
+ (r-1)M_r(z)^{1-r}
+ \left(\pi(z^{r-2}v^2)-\frac{(\pi(z^{r-1}v))^2}{\pi z^r}\right)
+ \le0
+\]
+by Cauchy--Schwarz. The pointwise limit as \(r\to0\) preserves
+concavity. Superscripts on means will specify the variable or its law.
+
+\begin{proof}[Proof of Theorem~\ref{thm:slice}]
+Take \(t\ge\tau/(1-2(k-1)/n)\). By \eqref{eq:bound},
+\eqref{eq:fiber} holds at every level \(1\le i\le k\).
+We induct on \(i\), starting with the singleton at rank zero.
+For \(g>0\) on \(\Om_{n,i}\), put
+\[
+ w(A,x)=\E_{B\mid A}\big[(T_{AB}g_B)(x)\big],\qquad
+ G(B)=M_p^{D_B}(g_B).
+\]
+Given \(A\), take \(x\) uniform in \(D_A\), independently of \(B\).
+Then \(S=A\cup\{x\}\) is uniform. Testing \eqref{eq:extend} against
+every \(f(S)\) identifies
+\[
+ (P_{i,t}g)(S)=\E[w(A,x)\mid S].
+\]
+In particular we average over the possible marks of \(S\) before
+comparing the means. Concavity and \eqref{eq:fiber} give
+\[
+ M_q^{D_A}(w(A,\cdot))\ge
+ \E_{B\mid A}M_q^{D_A}(T_{AB}g_B)
+ \ge (P_{i-1,t}G)(A).
+\]
+Conditional averaging, monotonicity in each coordinate and the
+induction hypothesis now yield
+\begin{align*}
+ M_q(P_{i,t}g)
+ &\ge M_q^A\big(M_q^{D_A}(w(A,\cdot))\big)
+ \ge M_q^A(P_{i-1,t}G)\\
+ &\ge M_p^B(G)=M_p(g).
+\end{align*}
+The first and last steps use the identity for nested means of the
+same order, which at zero follows by averaging logarithms.
+This proves \eqref{eq:finite}.
+
+For the lower bound, the event \(\{1\in S\}\) has mass \(\eps=k/n\).
+Its entry rate is \(k/n\) and its exit rate is \((n-k)/n\).
+Consequently its centered indicator is an eigenfunction with
+eigenvalue 1. This is the spectral gap, since any nonconstant
+eigenfunction has a nonzero difference along some exchange, and
+\eqref{eq:grad} makes its eigenvalue at least 1 since the smaller
+generator is positive semidefinite. On functions of this event \(P_{k,t}\) acts as
+\(R_{e^{-t}}\). Lemma~\ref{lem:rare} gives \(t\ge\tau-O_{p,q}(\eps)\)
+at any admissible time, and \(t\ge\tau\) for conjugate orders.
+Expand \eqref{eq:finite} as \(\eps\to0\) and use
+Proposition~\ref{prop:one} to finish.
+\end{proof}
+
+\section{Optimal power-entropy costs on the slice}\label{sec:entropy}
+
+\subsection{The differential inequality}
+
+Let \(u=e^{-tL}f\) with \(f>0\). For \(r\ne0\), differentiation at
+fixed \(t\) and at fixed \(r\), respectively, gives
+\begin{equation}\label{eq:deriv}
+ \partial_r\log M_r(u)=\frac{\Ent_\pi(u^r)}{r^2\pi u^r},
+ \qquad
+ \partial_t\log M_r(u)=\frac{-\EE_L(u,u^{r-1})}{\pi u^r}.
+\end{equation}
+The first identity follows from \(\log M_r(u)=r^{-1}\log\pi u^r\),
+and the second uses reversibility. At zero the derivatives are
+\(\Var_\pi(\log u)/2\) and \(-\EE_L(u,1/u)\), by Taylor expansion.
+In particular both are nonnegative for \(r<1\). For the time
+derivative this follows from the edge formula
+\[
+ \EE_L(f,g)=\frac12\sum_{x\ne y}\pi(x)(-L_{xy})
+                         (f(x)-f(y))(g(x)-g(y)).
+\]
+
+Parameterize time by the exponent, with
+\(t(r)=\int_r^p b(s)\dd s\) for a nonnegative integrable \(b\).
+The derivative of \(\log M_r(e^{-t(r)L}f)\) in \(r\) is the first
+quantity in \eqref{eq:deriv} minus \(b(r)\) times the second, almost
+everywhere. Requiring this difference to be nonpositive for every
+\(u>0\) at the given order is exactly the condition \(b(r)\ge B_r(L)\).
+The supremum is measurable by restriction to a countable dense
+family of positive vectors, using the extended quotient convention.
+When \(B_r(L)\) is integrable we may take \(b(r)=B_r(L)\). Absolute
+continuity and integration from \(q\) to \(p\) give
+\begin{equation}\label{eq:integrate}
+ T^-_{p,q}(L)\le \int_q^p B_r(L)\dd r .
+\end{equation}
+At zero, the Taylor series for \(\log\pi u^r\) has zero constant term,
+so its quotient by \(r\) extends smoothly. One can also integrate on
+either side of zero and join the inequalities by continuity.
+An infinite integral gives no finite time bound.
+
+\subsection{The scalar cost}
+
+\begin{lemma}\label{lem:B}
+On each compact interval \([q,p]\subset(-\infty,1)\), \(B(r)\) is
+finite and continuous. All maxima of \(J_r\) lie in a common compact
+subinterval of \((0,\infty)\). Moreover
+\begin{equation}\label{eq:localcost}
+ B(0)=\tfrac12,\qquad B(r)>\frac1{2(1-r)}\quad(r<1,\ r\ne0).
+\end{equation}
+For independent resampling on any finite law, \(B_r(I-\Pi)\le B(r)\).
+\end{lemma}
+
+\begin{proof}
+For \(x>0\) one has
+\begin{equation}\label{eq:integral}
+ \frac{\psi(x^r)}{r^2}=(\log x)^2\int_0^1 v x^{rv}\dd v ,
+\end{equation}
+including at \(r=0\) by continuation. This follows by integrating
+the derivative of \(\psi(e^s)\). Put \(\alpha=1-\max\{p,0\}>0\).
+For large \(x\), \(W_r(x)\) is bounded below by a constant times
+\(x\), and for small \(x\) by a constant times \(x^{r-1}\), uniformly
+in \(r\in[q,p]\). Bounding \(x^{rv}\) by \(\max(1,x^r)\) gives
+\[
+ J_r(x)=
+ \begin{cases}
+ O_{p,q}((\log x)^2 x^{-\alpha}),&x\to\infty,\\
+ O_{p,q}((\log x)^2 x^\alpha),&x\downarrow0 .
+ \end{cases}
+\]
+Near 1 the expansion, uniform on this interval of orders, is
+\begin{equation}\label{eq:expand}
+ J_r(1+z)=\frac1{2(1-r)}\left(1+\frac{rz}{6}
+                                      +O_{p,q}(z^2)\right).
+\end{equation}
+Indeed, after removing the leading quadratic terms the linear
+coefficients in the numerator and denominator are \(2r/3-1\) and
+\((r-2)/2\), respectively. Thus \(J_r\) is jointly continuous after
+extension and \(J_r(1)\) has a positive uniform lower bound. The two
+tail bounds give the common compact interval, and continuity of the
+maximum follows. For \(r\ne0\) choose small \(z\) of the sign of \(r\).
+At zero, \(J_0(e^s)=s^2/(8\sinh^2(s/2))\le1/2\).
+This proves \eqref{eq:localcost}.
+
+For \(r\ne0\) set \(h=u^r/(\pi u^r)\), a positive density of mean one.
+For any reversible generator put
+\[
+ \DD_{r,L}(h)=-\EE_L(h^{1/r},h^{1-1/r}).
+\]
+Then \eqref{eq:cost} is the supremum of
+\(\Ent_\pi(h)/(r^2\DD_{r,L}(h))\) over nonconstant positive densities.
+For independent resampling,
+\[
+ \DD_{r,I-\Pi}(h)=(\pi h^{1/r})(\pi h^{1-1/r})-1
+ \ \ge\ \pi W_r(h^{1/r}).
+\]
+In fact, the two moments are at least one by Jensen's inequality,
+and their sum minus two is the right side. Since
+\(\Ent_\pi(h)=\pi\psi(h)\), \eqref{eq:J} gives the desired estimate.
+For \(r=0\), let \(r\to0\) at each fixed input \(u\) in the inequality
+before taking the supremum.
+\end{proof}
+
+\subsection{Conditioning on a uniform member}
+
+The upper estimate for the slice comes from revealing a single member
+of the set. There are two contributions to entropy, one from the
+revealed label and one from the remaining set. The cost of the first
+can be charged to an ordinary exchange because a transposition maps
+one conditional law exactly to the other.
+
+\begin{proposition}\label{prop:upper}
+For \(1\le k\le n/2\) and \(r<1\),
+\begin{equation}\label{eq:harmonic}
+ B_r(\LL_k)\le B(r)\frac nk\sum_{j=1}^k\frac1{n-k+j}
+                \le\frac{B(r)}{1-k/n}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First take \(r\ne0\). For \(s=1/r\), the edge integrand of
+\(\DD_{r,L}\), apart from the rate and the factor \(1/2\), is
+\[
+ Q_s(x,y)=x^s y^{1-s}+y^s x^{1-s}-x-y
+         =-(x^s-y^s)(x^{1-s}-y^{1-s}).
+\]
+It is nonnegative, homogeneous of degree one and jointly convex.
+Indeed \(s<0\) or \(s>1\), so \(z^s\) is convex. In a convex combination
+of pairs \((x,y)\), Jensen's inequality with weights proportional to
+the weighted \(y\)'s gives convexity of \(y(x/y)^s\). Interchanging
+the variables gives the other term.
+
+Work for the moment with the rate-one generator \(L_{n,k}=I-K\).
+Let \(X\) be uniform on \(\Om_{n,k}\), let \(Z\) be a uniform member
+of \(X\), and write \(h_z=\E[h(X)\mid Z=z]\) for a density \(h\).
+Then \(Z\) is uniform on \([n]\), and conditional on \(Z=z\) the set
+\(X\) is uniform among those containing \(z\). Splitting the logarithm
+gives
+\begin{equation}\label{eq:chain}
+ \Ent(h)=\Ent(h_Z)+\E_Z\big[h_Z\Ent_{X\mid Z}(h/h_Z)\big].
+\end{equation}
+Let \(Z'\) be an independent uniform label and let \(Y\) be obtained
+from \(X\) by interchanging \(Z,Z'\), doing nothing if they agree.
+Given \(Z,Z'\), this is a bijection of the respective fibers. Hence
+\[
+ \frac12\E Q_s(h_Z,h_{Z'})
+ \le\frac12\E Q_s(h(X),h(Y))
+ =\frac{n-k}{n}\DD_{r,L_{n,k}}(h).
+\]
+The last equality holds because \(Y\ne X\) exactly when \(Z'\notin X\),
+and conditional on moving we have a uniform directed exchange.
+By Lemma~\ref{lem:B}, the first term of \eqref{eq:chain} is at most
+\(r^2 B(r)\) times the left side.
+
+For \(k>1\), the second term uses the rate-one walk on
+\(\Om_{n-1,k-1}\) after fixing the marked label. Homogeneity of
+\(Q_s\) cancels \(h_Z\). The average of the conditional directed
+edges is uniform on the original directed edges, since permutations
+act transitively on them and preserve the experiment. This bounds
+the second term by
+\(r^2 B_r(L_{n-1,k-1})\DD_{r,L_{n,k}}(h)\). For \(k=1\) the
+conditional law is a singleton and the term vanishes. Iterating,
+with \(n-k\) unchanged, yields
+\[
+ B_r(L_{n,k})\le B(r)\sum_{j=1}^k\frac{n-k}{n-k+j}.
+\]
+Divide by \(a=k(n-k)/n\) to obtain \eqref{eq:harmonic}.
+At zero one can again pass to the limit for each fixed \(u\).
+In fact, \(B_0(\LL_k)=1/2\). The inequality
+\(-(x-y)(1/x-1/y)\ge(\log x-\log y)^2\) follows from
+\(2|\sinh(s/2)|\ge |s|\) with \(s=\log(x/y)\). The gap-one
+Poincar\'e inequality applied to \(\log u\) gives the upper bound,
+and perturbing a constant in a first eigenfunction gives equality
+in the limit.
+\end{proof}
+
+\subsection{A matching lower bound}
+
+Take \(u=x\) on \(\{1\in S\}\) and \(u=1\) elsewhere, with
+\(x>0\), \(x\ne1\), and \(\eps=k/n\). For \(r\ne0\) write
+\(v=x^r\) and \(m_v=1+\eps(v-1)\). The entropy equals
+\(\eps\psi(v)-\psi(m_v)\). The Dirichlet energy of the event
+indicator is \(\eps(1-\eps)\), by its centered eigenfunction.
+Thus the quotient in \eqref{eq:cost} is exactly
+\begin{equation}\label{eq:lower}
+ \frac{J_r(x)}{1-\eps}
+   \left(1-\frac{\psi(1+\eps(x^r-1))}{\eps\psi(x^r)}\right).
+\end{equation}
+Choose \(x\) maximizing \(J_r\). By \eqref{eq:localcost}, \(x\ne1\)
+for \(r\ne0\), and by Lemma~\ref{lem:B} all such \(x\) lie in a
+fixed compact subinterval of \((0,\infty)\). So do \(v\) and \(m_v\).
+On this range \(\psi(w)\) is bounded above and below by positive
+multiples of \((w-1)^2\), since \(\psi''(w)=1/w\).
+In particular the fraction subtracted from one is at most
+\(C_{p,q}\eps\), even if \(r\) approaches zero. This proves
+\(B_r(\LL_k)\ge B(r)-O_{p,q}(\eps)\). The zero case follows from
+\(B_0(\LL_k)=B(0)=1/2\). Together with \eqref{eq:harmonic} this
+proves \eqref{eq:uniform} and the integral estimate in
+\eqref{eq:sep}.
+
+\section{Why the integrated cost is strictly larger}\label{sec:strict}
+
+To finish Theorem~\ref{thm:cost}, we compare scalar quantities only.
+The pointwise optimum permits the maximizing \(x\) in \(J_r(x)\)
+to change freely with \(r\). A fixed input under resampling traces
+a particular path. Equality of the times would require one such
+path to maximize the quotient throughout the exponent interval.
+
+\begin{proof}[Proof of the strict inequality in \eqref{eq:sep}]
+If \(\rhot=\rho_0\), then \eqref{eq:localcost} is strict
+at every nonzero order. Hence
+\[
+ I_{p,q}>\int_q^p\frac{\dd r}{2(1-r)}
+ =\frac12\log\frac{1-q}{1-p}=\tau .
+\]
+Suppose \(\rhot<\rho_0\). For any \(z>0\), \(z\ne1\), set
+\[
+ x(r)=1+(z-1)\exp\left(-\int_r^p B(v)\dd v\right),
+ \qquad q\le r\le p .
+\]
+This path stays in \((0,\infty)\) on one side of 1, and
+\(x'(r)=(x(r)-1)B(r)\). Direct differentiation, with
+\eqref{eq:integral} at zero, gives
+\[
+ \partial_r\Psi_r(x)=-W_r(x)J_r(x),\qquad
+ (x-1)\partial_x\Psi_r(x)=W_r(x).
+\]
+Hence
+\begin{equation}\label{eq:path}
+ \frac{\mathrm d}{\mathrm dr}\Psi_r(x(r))
+  =W_r(x(r))\big(B(r)-J_r(x(r))\big)\ge0 .
+\end{equation}
+The endpoint comparison says precisely that \(e^{-I_{p,q}}\) is
+feasible in \eqref{eq:scalar}, so \(I_{p,q}\ge\tau\).
+
+If equality held, choose \(z=x_*\) from Lemma~\ref{lem:scalar}.
+The two endpoint values in \eqref{eq:path} would coincide, forcing
+\(\Psi_r(x(r))=C\) and \(J_r(x(r))=B(r)\) throughout. Since the
+maximum is interior, \(\partial_xJ_r(x(r))=0\). Differentiating
+\(W_r(x)=(x-1)\partial_x\Psi_r(x)\) along the path now gives, at
+\(x=x(r)\),
+\[
+ \frac{\mathrm d}{\mathrm dr}W_r(x(r))
+ =(x-1)\big[(B(r)-J_r(x))\partial_x W_r(x)
+                     -W_r(x)\partial_xJ_r(x)\big]=0 .
+\]
+Thus \(W_r(x(r))=D\) is constant too. This argument uses only
+continuity of the maximum \(B\).
+
+On any open subinterval avoiding zero the two constants imply
+\[
+ x^r=1+r(x-1-C)=x\left(1-\frac{D}{x-1}\right)=:S(x),
+ \qquad r=\frac{S(x)-1}{x-1-C}=:R(x).
+\]
+Here \(x-1-C=F_r(x)\ne0\), \(S(x)>0\) and \(x'(r)\ne0\).
+The image contains an open interval where \(R,S\) are rational
+functions and \(R'(x)x'(r)=1\). Differentiating
+\(R(x)\log x=\log S(x)\) would give
+\[
+ \log x=\frac{S'(x)/S(x)-R(x)/x}{R'(x)}
+\]
+on this interval. The derivative of the rational function on the
+right would then equal \(1/x\) identically, by clearing denominators.
+At zero a rational derivative is either regular or has a pole of
+order at least two. This contradiction proves strictness.
+\end{proof}
+
+\paragraph{Scope.}
+The upper bound \eqref{eq:finite} holds through half rank, but its
+loss need not vanish when \(k/n\) stays positive. The sparse limit
+does not determine the optimal time on dense slices, the exact
+finite-rank optimizers for general \(k\), or the order of the error
+along sequences with \(k\to\infty\).
+
+\paragraph{Finite checks.}
+The accompanying program checks the heat equation and
+\eqref{eq:extend} over the rationals for all distances through
+\(n=14\), with 189 distance identities. It counts marked exchanges and
+tests positivity and both marginals at three rational heat parameters. Numerical tests compare the rank-one
+margin on selected binary inputs and the entropy quotient in
+\eqref{eq:lower} with direct calculations. The limits and strict gap
+have analytic proofs.
+
+\paragraph{Formalization.}
+An accompanying Lean~4 archive formalizes all eight numbered statements
+of this manuscript (Theorems~\ref{thm:slice} and~\ref{thm:cost},
+Lemmas~\ref{lem:scalar}, \ref{lem:rare}, \ref{lem:extend},
+and~\ref{lem:B}, and Propositions~\ref{prop:one} and~\ref{prop:upper}),
+independently checked by \texttt{lake --wfail build},
+\texttt{lean4checker}, and \texttt{nanoda\_bin} using only Lean's
+standard axioms (\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}). See \texttt{SCOPE.md} inside the Lean archive for
+the statement map and replay instructions.
+
+\clearpage
+\section*{Author contributions and use of AI}
+\begingroup
+\hyphenpenalty=10000
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
+\par\endgroup
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Correia}
+T.~Correia.
+Deletion packing to exponential accuracy and sharp reverse hypercontractivity.
+Preprint, 2026. \href{https://doi.org/10.5281/zenodo.25260786}{doi:10.5281/zenodo.25260786}.
+
+\bibitem{DH}
+Y.~Dikstein and M.~Hopkins.
+Chernoff bounds and reverse hypercontractivity on HDX.
+In \emph{2024 IEEE 65th Annual Symposium on Foundations of Computer
+Science (FOCS)}, 870--919, 2024.
+\href{https://doi.org/10.1109/FOCS61266.2024.00060}{doi:10.1109/FOCS61266.2024.00060}.
+
+\bibitem{Eriksson}
+L.~Eriksson.
+Sharp asymptotics of the logarithmic Sobolev constant for Bernoulli--Laplace diffusion and every multislice.
+\href{https://airr.science/papers/ARR-2026-2REFGA8MP597R9K9/}{AIRR.SCIENCE, 2026}.
+
+\bibitem{Gross}
+L.~Gross.
+Logarithmic Sobolev inequalities.
+\emph{Amer. J. Math.} \textbf{97} (1975), no.~4, 1061--1083.
+\href{https://doi.org/10.2307/2373688}{doi:10.2307/2373688}.
+
+\bibitem{Li}
+S.~Li.
+The sharp pair entropy constant on every multislice.
+\href{https://hexagonmath.org/2612.04627}{Hexagon 2612.04627}, 2026.
+
+\bibitem{Liu}
+J.~Liu.
+Dispersion bound for the Wyner--Ahlswede--K\"orner network via a
+semigroup method on types.
+\emph{IEEE Trans. Inform. Theory} \textbf{67} (2021), no.~2, 869--885.
+\href{https://doi.org/10.1109/TIT.2020.3041791}{doi:10.1109/TIT.2020.3041791}.
+
+\bibitem{MOS}
+E.~Mossel, K.~Oleszkiewicz and A.~Sen.
+On reverse hypercontractivity.
+\emph{Geom. Funct. Anal.} \textbf{23} (2013), no.~3, 1062--1097.
+\href{https://doi.org/10.1007/s00039-013-0229-4}{doi:10.1007/s00039-013-0229-4}.
+
+\bibitem{Salez}
+J.~Salez.
+A sharp log-Sobolev inequality for the multislice.
+\emph{Ann. H. Lebesgue} \textbf{4} (2021), 1143--1161.
+\href{https://doi.org/10.5802/ahl.99}{doi:10.5802/ahl.99}.
+
+\end{thebibliography}
+\end{document}
