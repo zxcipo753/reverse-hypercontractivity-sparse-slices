@@ -1,51 +1,44 @@
 # Reverse hypercontractivity on sparse slices
 
 Peiwei Wu and Qian Peng  
-December 28, 2026  
+December 28, 2026; expanded December 30, 2026  
 Corresponding author Qian Peng · [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Exact verification program](verify.py) · [Lean 4 companion](https://github.com/zxcipo753/reverse-hypercontractivity-sparse-slices/releases/download/v1.0.0/slice-reverse-hypercontractivity-lean4-v1.0.0.tar)
+[Manuscript](main.pdf) · [Paper source](main.tex) · [Finite checks](verify.py) · [Archived proof files](https://zenodo.org/records/25701360)
 
 ## Results
 
-On the uniform family of $k$-subsets of $[n]$, let each unordered pair of labels exchange at rate $1/n$. This generator $\mathcal L_k$ has spectral gap one. For $1\le k\le n/2$, $k/n\to0$, and fixed finite real orders $q<p<1$, the paper proves
+On the uniform family of $k$-subsets of $[n]$, let each unordered pair of labels exchange at rate $1/n$. The generator $\mathcal L_k$ has spectral gap one. For fixed finite real orders $q<p<1$, the reverse hypercontractivity time $T^-_{p,q}$ is the first time when the output $q$-mean dominates the initial $p$-mean for every positive input. Order zero denotes the geometric mean. For the walk making one uniform exchange per unit time, multiply all times by $k(n-k)/n$.
+
+For $k\ge1$ and $k/n\to0$, Theorems 1, 2 and 9 give
 
 $$
-T^-_{p,q}(\mathcal L_k)=\tau(p,q)+O_{p,q}(k/n),
-\qquad
-\int_q^p B_r(\mathcal L_k)\,dr=I_{p,q}+O_{p,q}(k/n),
-\qquad
-I_{p,q}>\tau(p,q).
+\begin{aligned}
+T^-_{p,q}(\mathcal L_k)&=\tau(p,q)+O_{p,q}(k/n),\\
+T^{\rm ran}_{p,q}(\mathcal L_k)&=K_{p,q}+O_{p,q}(k/n),\\
+\int_q^p B_r(\mathcal L_k)\,dr&=I_{p,q}+O_{p,q}(k/n),
+\qquad \tau(p,q)<K_{p,q}\le I_{p,q}.
+\end{aligned}
 $$
 
-The threshold is the infimum of times at which the output $q$-mean dominates the initial $p$-mean for every positive input. Order zero denotes the geometric mean. In rate-one exchange time, multiply the displayed times by $k(n-k)/n$. No assumption on $k^2/n$ is needed.
+- A coupling of consecutive ranks transfers the sharp uniform resampling time $\tau$. No restriction on $k^2/n$ is needed. For $(1-p)(1-q)=1$ we have $\tau=-\log(1-p)$. Otherwise the rank-one deficit has order $1/n$, a consequence of [Correia's stronger resampling expansion](https://doi.org/10.5281/zenodo.25260786) also proved directly here.
+- The last line integrates the optimal power-entropy costs at each order over all positive inputs. The middle line tests only heat trajectories, with one absolutely continuous time schedule for all inputs. A scalar differential equation determines $K$. Theorem 10 characterizes equality between the true time and the integrated bound on a finite irreducible reversible chain.
+- For all $1\le k<n$ and all real $r\le1$ the normalized power-entropy cost differs from that of a single membership bit by $o(1)$ uniformly. The normalization is $(1-r)B_r$ for $r<1$, with inverse modified log-Sobolev rate at $r=1$. Theorem 11 gives error $O_\delta(\log n/n)$ when $\delta\le k/n\le1-\delta$. At half rank the time is $\frac12\log((1-q)/(1-p))+O_{p,q}(\log n/n)$. A four-site example shows why the limiting answer need not hold at finite size.
+- At interior densities, the threshold for the class of functions depending on at most $d$ labels differs from the one-bit threshold by at most $C_{\delta,p,q}d^2/n$ (Theorem 14). Lemma 15 transfers a two-function reverse inequality under small relative perturbations of the joint law, with constants independent of the alphabet sizes.
 
-- Theorem 1 transfers the sharp uniform resampling time $\tau$ to the slice by coupling consecutive ranks. For conjugate orders $(1-p)(1-q)=1$, the limit is $-\log(1-p)$. Otherwise the rank-one difference $\tau-T^-_{p,q}(\mathcal L_1)$ has order $1/n$. The paper includes a short proof of this consequence of [Correia's stronger resampling expansion](https://doi.org/10.5281/zenodo.25260786).
-- Theorem 2 compares the threshold with the integrated optimal power-entropy costs $B_r$ for all positive inputs at each order. The strict gap concerns the limiting times. Restricting the derivative inequality to inputs already smoothed by the heat kernel is a separate question.
-
-The paper leaves the dense limit, general finite optimizers and the sharp error for growing ranks undetermined.
+At fixed limiting density strictly between zero and one half, the optimal time for unrestricted inputs remains undetermined. So does the sharp sparse error for growing ranks.
 
 ## Reproduction
 
-Use Python 3.8 or later. The verifier uses only the standard library, reads no external files and needs no network access. Run from this directory.
+The paper is self-contained in [main.tex](main.tex). Typeset it with Tectonic to generate [main.pdf](main.pdf). The checksum manifest covers the distributed files other than the manifest itself.
+
+The verifier uses the Python 3.8 or later standard library, reads no external files and needs no network access. Run in this directory with assertions enabled.
 
 ~~~sh
-OMP_NUM_THREADS=1 python3 -IB -W error verify.py
+python3 -B -W error verify.py
 ~~~
 
-A successful run exits with status zero and ends with `PASS   all finite checks`. Assertions must be enabled. To verify the distributed files before rebuilding the PDF, run
-
-~~~sh
-shasum -a 256 -c SHA256SUMS.txt
-~~~
-
-The manifest covers the manuscript, PDF, verifier, this guide and the citation metadata. The archive metadata and the manifest itself are excluded. Rebuild the paper with Tectonic.
-
-~~~sh
-tectonic main.tex
-~~~
-
-The creation timestamp can change the checksum of a rebuilt PDF.
+A successful run exits with status zero and ends with `PASS   all finite checks`.
 
 ## Verification scope
 
@@ -62,7 +55,9 @@ The finite grids give lower bounds on the maximum before rounding. They cannot l
 
 ## Lean 4 formalization
 
-The accompanying Lean 4 archive (`slice-reverse-hypercontractivity-lean4-v1.0.0.tar`, SHA-256 `dd9200d6cc864466fd7786c87f478b171347d272d5772b39d54a3408dce916d4`) formalizes unconditionally all eight numbered statements of the manuscript (Theorems 1–2, Lemmas 3–4 and 6–7, and Propositions 5 and 8) together with the foundational spectral-gap, differential-inequality, measurability, indicator lower-bound, and strict-separation arguments across 13 modules (229 public theorems, 47,820 exported declarations checked by `lake --wfail build`, `lean4checker`, and `nanoda_bin` using only Lean's standard axioms `propext`, `Classical.choice`, and `Quot.sound`). Extract the archive and see `LEAN_BUNDLE/SCOPE.md` for the exact statement map and replay instructions.
+The [archived Lean 4 supplement](https://github.com/zxcipo753/reverse-hypercontractivity-sparse-slices/releases/download/v1.0.0/slice-reverse-hypercontractivity-lean4-v1.0.0.tar) proves statements 1–8 unconditionally. These statements have the same mathematical content here. The supplement includes a direct proof of the strict gap in Theorem 2. Its statement map, verification record and replay instructions refer to the eight-result manuscript deposited with the archive.
+
+Theorems 9–11 and 14, Lemmas 12–13 and 15, the additional finite-rank and finite-alphabet estimates, and the four-site obstruction are analytic results outside that archive. The finite tests above do not certify the new results.
 
 ## Author contributions and use of AI
 

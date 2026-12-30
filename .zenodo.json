@@ -1,0 +1,35 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Reverse hypercontractivity on sparse slices",
+  "version": "1.1.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For every fixed pair of finite real orders q &lt; p &lt; 1, the reverse hypercontractivity time on the uniform slice of k-subsets differs from the sharp uniform resampling time by O(k/n) as k/n tends to zero, with k at least one and each pair exchanged at rate 1/n. A coupling of consecutive ranks gives the upper bound. Integrating optimal power-entropy inequalities has a strictly larger limiting cost, even when one restricts to a common time schedule tested only on heat trajectories.</p><p>For every nontrivial rank and all real orders at most one, the normalized power-entropy costs are uniformly asymptotic to those of one membership bit, including at the modified log-Sobolev endpoint. At densities bounded away from zero and one the error is O(log n/n). The comparison determines the limiting optimal time at half rank. At interior densities the threshold for the class of functions of at most d labels is within O(d<sup>2</sup>/n) of the one-bit threshold.</p><p>The archived Lean 4 proofs cover statements 1 through 8. The later statements and additional finite-size refinements have analytic proofs.</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "reverse hypercontractivity",
+    "Bernoulli-Laplace diffusion",
+    "Johnson graph",
+    "exclusion process",
+    "power-entropy inequalities"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/reverse-hypercontractivity-sparse-slices",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
