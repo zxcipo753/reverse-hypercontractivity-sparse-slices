@@ -25,33 +25,38 @@
 
 \title{Reverse hypercontractivity on sparse slices}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
-\date{December 28, 2026; expanded December 30, 2026}
+\date{December 28, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For every fixed pair of finite real orders \(q<p<1\), the reverse
-hypercontractivity time of the exchange walk on uniform \(k\)-subsets
-of \([n]\) is \(\tau(p,q)+O_{p,q}(k/n)\) as \(k/n\to0\), \(k\ge1\),
-when each transposition rings at rate \(1/n\). Here \(\tau\) is the
-sharp uniform time for resampling one coordinate. At rank one the
-error has order \(1/n\) off the curve \((1-p)(1-q)=1\) and vanishes
-on it. We transfer the resampling inequality by coupling consecutive
-ranks. Integrating optimal power-entropy inequalities costs strictly
-more in the limit. Even if we test only heat-flow inputs, the best
-common absolutely continuous time schedule has a strictly larger
-limit than \(\tau\), determined by a scalar differential equation.
-The normalized power-entropy costs differ from those of one
-membership bit by \(o(1)\) uniformly over \(1\le k<n\) and
-all real orders \(r\le1\), including the modified log-Sobolev
-endpoint. At densities bounded away from zero and one the error
-is \(O(\log n/n)\).
-At half rank the reverse hypercontractivity time is
+For fixed finite real \(q<p<1\), the reverse hypercontractivity time
+on uniform \(k\)-subsets of \([n]\), with each transposition at rate
+\(1/n\), is \(\tau(p,q)+O_{p,q}(k/n)\) as \(k/n\to0\), \(k\ge1\).
+Here \(\tau\) is the sharp uniform resampling time. At rank one
+the deficit is of order \(1/n\) unless \((1-p)(1-q)=1\), when it
+vanishes. We transfer the resampling inequality by coupling heat
+transitions at consecutive ranks. Every common absolutely continuous
+schedule that makes power means monotone along all heat trajectories
+costs strictly more in the sparse limit. A scalar differential equation
+gives the limiting cost.
+
+For each fixed nontrivial finite irreducible reversible chain, the
+spectral time is exact for every pair \(q<p\) sufficiently close to
+zero if and only if every spectral gap eigenfunction has zero third
+moment under the stationary law.
+
+On every nontrivial slice the threshold for functions of at most \(d\)
+labels lies between the one-bit time and that time plus
+\(C_{p,q}(d-1)/n\). For unrestricted inputs the normalized
+power-entropy costs agree with the one-bit costs up to
+\(O(\log\log n/(\log n)^2)\) uniformly in the rank and all real
+orders \(r\le1\), including the modified log-Sobolev endpoint.
+At densities bounded away from zero and one the error is \(O(\log n/n)\).
+At half rank we classify local stability of the spectral entropy
+bound for nonzero orders and obtain the reverse hypercontractivity time
 \(\frac12\log((1-q)/(1-p))+O_{p,q}(\log n/n)\).
-If \(k/n\to\theta\in(0,1)\) and \(1\le d=o(\sqrt n)\), the
-threshold for the class of functions of at most \(d\) labels
-converges to the resampling time of a Bernoulli\((\theta)\) bit.
 \end{abstract}
 
 \section{Introduction}
@@ -135,6 +140,10 @@ of a heat transition. The two new labels have uniform marginals on
 different alphabets. Their dependence is confined to the intersection
 of those alphabets, where it can be compared with one-coordinate
 resampling. The comparison holds at the same time at every rank.
+Its source is the exchange difference of the heat flow. Removing
+the two labels of the difference leaves a smaller heat flow and a
+factor \(e^{-t}\). We use this same identity below to add an observed
+label instead of an occupied one.
 
 \subsection{The cost of differentiating power means}
 Write \(\EE_L(f,g)=\pi(f Lg)\) and
@@ -184,9 +193,13 @@ whereas integrating the best inequalities in \eqref{eq:cost} gives a
 strictly larger limit. In fact, even if we require the
 derivative inequality only along heat trajectories, a single time
 schedule for all inputs still costs strictly more in the sparse limit
-(Theorem~\ref{thm:range}). At fixed size we characterize equality
-in the all-input time bound for finite irreducible reversible chains.
-It fails on every slice strictly below half rank
+(Theorem~\ref{thm:range}). The obstruction is that a scalar contact
+would have to maximize the differential quotient at every intermediate
+order. At finite size we characterize equality for both bounds. Even
+the heat-flow bound is strict on every slice strictly below half rank.
+The distinction is already visible in a third moment. At half rank,
+complementation makes all gap eigenfunctions odd and we obtain the
+exact spectral time on an interval around zero at each fixed size
 (Theorem~\ref{thm:finite}).
 
 \subsection{Positive densities}
@@ -200,20 +213,23 @@ Theorem~\ref{thm:dense} gives
  \qquad(\delta\le k/n\le1/2,\ q\le r\le p).
 \]
 In fact the error for \((1-r)B_r\) is uniform over all \(r<1\)
-and extends to the modified log-Sobolev inequality. Together with a
-truncation argument at small densities this gives a uniform
-\(o(1)\) comparison at all ranks.
-Here we reveal sites in random order. Under a change of measure,
-the conditional occupations need not be independent. The sum of
-their covariances in each row is zero because the rank is fixed.
-This cancels the one-variable terms in a tangent estimate, leaving
-an error controlled by the change of the conditional means.
-At half rank the one-coordinate costs integrate to the spectral
-lower bound. At other fixed densities the two bounds on time need
-not coincide. For functions of \(d\) labels, a perturbation
-estimate for joint laws shows that the time exceeds the one-bit
-threshold by at most \(O_{\delta,p,q}(d^2/n)\)
-(Theorem~\ref{thm:block}).
+and extends to the modified log-Sobolev inequality. At small densities
+a bound on the likelihood ratio of a uniformly marked member helps give
+the all-rank error \(O(\log\log n/(\log n)^2)\). In the interior we
+reveal sites in random order. Even under a tilt, the occupation
+covariances have zero row sums because the rank is fixed. This cancels
+the one-variable terms in a tangent estimate.
+At half rank the one-bit costs integrate to the spectral lower bound.
+Theorem~\ref{thm:stability} shows when small perturbations on a finite
+slice can exceed these costs. At other fixed interior densities the
+integrated one-bit cost exceeds the one-bit time.
+For functions of \(d\) labels we obtain a direct time comparison
+with error \(O_{p,q}((d-1)/n)\) at every rank
+(Theorem~\ref{thm:block}). Given the observed words at both ends
+of a heat transition, the next pair of bits can have different
+biases. We factor its transition through resampling at one of these
+biases. The bound is imposed once at a common time, so the errors
+from the successive labels do not add.
 
 \subsection{Relation to previous work}
 Gross~\cite{Gross} related hypercontractivity to logarithmic Sobolev
@@ -223,14 +239,23 @@ inequalities for finite Markov semigroups and discussed the
 Bernoulli--Laplace model in Section~9.7. For single-coordinate
 resampling and its products their Corollary~1.11 and Theorem~1.12
 give the sufficient time
-\(\log((1-q)/(1-p))\) and sharper bounds for orders of the same sign.
+\(\log((1-q)/(1-p))\) and sharper bounds when \(q\ge0\) or \(p\le0\).
 Their proof for simple semigroups uses the comparison
 \(\Delta_\rho(x)\ge0\) in the variable \(x-1\) at a prescribed correlation.
+
+The third-moment obstruction to equality in the classical logarithmic
+Sobolev bound goes back to Rothaus, as explained by Chen, Liu and
+Saloff-Coste~\cite[Theorem~1.1]{CLS}. Cao et al.~\cite[Section~2.1]{Cao}
+use the same condition on the gap eigenspace in forward
+hypercontractivity. In the reverse problem the cubic test for the
+endpoint comparison degenerates at conjugate orders. Away from that
+curve it gives necessity, and near order zero we prove sufficiency
+by controlling a fourth-order remainder.
 
 Correia~\cite[Theorems 2 and 3]{Correia} determined the exact
 resampling threshold in terms of the least atom, including the sharp
 uniform correlation \(\rhot\). His first-order expansion in the least
-mass gives a stronger rank-one result than the order estimate in
+mass gives the coefficient of the rank-one deficit in
 Theorem~\ref{thm:slice}. We include a direct proof of the estimates
 we use, working with both sides of \(x=1\) so that no change to dual
 orders is needed. The question here is how the resampling constant
@@ -238,27 +263,29 @@ passes to a dependent sample without replacement.
 
 Liu~\cite{Liu} obtained reverse hypercontractivity on type classes by
 projecting random transpositions of permutations. Binary type classes
-are precisely the slices. The modified logarithmic Sobolev bound for
-the multislice in Salez~\cite{Salez}, combined with~\cite{MOS}, also
-gives a time bounded independently of \(n,k\) for fixed orders.
+are precisely the slices. Salez's modified logarithmic Sobolev
+bound~\cite[Lemma~1.3]{Salez} and~\cite[Theorem~1.10]{MOS} give
+the sufficient time \(\log((1-q)/(1-p))\) in our normalization.
 Related sharp estimates concern different energies. Eriksson~\cite{Eriksson}
 studies the classical inequality for the entropy of a square, and
 Li~\cite{Li} studies the sum of conditional entropies over pairs of sites.
 Neither energy is the one in \eqref{eq:cost}.
 
-For the modified log-Sobolev inequality, Mergen~\cite{Mergen}
-announces the single-bit asymptotic uniformly over all ranks.
-With our time normalization his decay rate is the reciprocal of
-the cost at \(r=1\). He gives a uniform error of
-\(O(\log\log n/(\log n)^2)\), a sparse expansion, and an
-\(O(\min(k,n-k)^{-1/2})\) estimate at positive densities.
-The clipped log odds and random-order revelation in his description,
-and the variance argument of Eriksson, are closely related to
-Section~\ref{sec:dense}. We give a self-contained proof for the
-whole family of normalized power energies. A quadratic bound at
-the binary optimum lets us absorb the centered covariance error,
-giving \(O(\log n/n)\) at positive densities, including at the
-modified log-Sobolev endpoint.
+At the modified log-Sobolev endpoint, Mergen~\cite{Mergen}
+announced the one-bit asymptotic. With transpositions at rate
+\(1/n^2\) the decay rate in that work must be multiplied by \(n\)
+to give the reciprocal of our endpoint cost. The announced estimates
+include a uniform error \(O(\log\log n/(\log n)^2)\), a sparse
+expansion and an \(O(\min(k,n-k)^{-1/2})\) bound.
+The clipped log odds and random-order revelation in that approach,
+and the variance argument of Eriksson~\cite[Lemmas~2 and~3]{Eriksson},
+are closely related to Section~\ref{sec:dense}. We prove the uniform
+rate for all normalized power energies. At interior densities a
+quadratic bound at the binary optimum absorbs the centered covariance
+error, giving \(O(\log n/n)\) also at the endpoint. The half-rank
+time limit alone follows from the announced endpoint estimate via
+\cite[Theorem~1.10]{MOS}, with error \(O_{p,q}(n^{-1/2})\).
+Our comparisons are proved here independently of the cited estimates.
 
 Dikstein and Hopkins~\cite{DH} proved reverse inequalities for noise
 operators on high-dimensional expanders. They also separated reverse
@@ -351,7 +378,8 @@ second derivative by the same argument.
 \end{proof}
 
 \begin{lemma}[A rare event]\label{lem:rare}
-On a two-point law with masses \(\eps,1-\eps\), validity of
+On a two-point law with masses \(\eps,1-\eps\), \(0<\eps<1\),
+and for \(0\le\rho\le1\), validity of
 \eqref{eq:resample} for every positive input requires
 \(\rho\le\rho_0\) and, as \(\eps\downarrow0\),
 \(\rho\le\rhot+O_{p,q}(\eps)\).
@@ -726,7 +754,9 @@ coefficients in the numerator and denominator are \(2r/3-1\) and
 extension and \(J_r(1)\) has a positive uniform lower bound. The two
 tail bounds give the common compact interval, and continuity of the
 maximum follows. For \(r\ne0\) choose small \(z\) of the sign of \(r\).
-At zero, \(J_0(e^s)=s^2/(8\sinh^2(s/2))\le1/2\).
+At zero, \(J_0(e^s)=s^2/(8\sinh^2(s/2))\le1/2\). Its derivative in
+\(s\) is strictly negative for \(s>0\), since \(\tanh(s/2)<s/2\),
+and strictly positive for \(s<0\).
 This proves \eqref{eq:localcost}.
 
 For \(r\ne0\) set \(h=u^r/(\pi u^r)\), a positive density of mean one.
@@ -1037,31 +1067,17 @@ Its integral is \(\Delta_{\exp(-K_{p,q})}(z)\), so
 \(K_{p,q}\ge\tau\) by strict decrease in the correlation.
 Equality would imply \(\Psi_r(x(r))=C_*\) and
 \(C(r,\sigma(r))=J_r(x(r))\) throughout. As \(x(r)\) is an interior
-maximizer, \(\partial_xJ_r(x(r))=0\). Differentiating
-\(W_r(x)=(x-1)\partial_x\Psi_r(x)\) along the path now gives, at
-\(x=x(r)\),
-\[
- \frac{\mathrm d}{\mathrm dr}W_r(x(r))
- =(x-1)\big[-W_r(x)\partial_xJ_r(x)\big]=0 .
-\]
-Thus \(W_r(x(r))=D_*\) is constant too.
-
-On any open subinterval avoiding zero the two constants imply
-\[
- x^r=1+r(x-1-C_*)=x\left(1-\frac{D_*}{x-1}\right)=:S(x),
- \qquad r=\frac{S(x)-1}{x-1-C_*}=:R(x).
-\]
-Here \(x-1-C_*=F_r(x)\ne0\), \(S(x)>0\) and \(x'(r)\ne0\).
-The image contains an open interval where \(R,S\) are rational
-functions and \(R'(x)x'(r)=1\). Differentiating
-\(R(x)\log x=\log S(x)\) would give
-\[
- \log x=\frac{S'(x)/S(x)-R(x)/x}{R'(x)}
-\]
-on this interval. The derivative of the rational function on the
-right would then equal \(1/x\) identically, by clearing denominators.
-At zero a rational derivative is either regular or has a pole of
-order at least two. This contradiction proves strictness.
+maximizer, \(\partial_xJ_r(x(r))=0\). This is impossible
+on a level curve of \(\Psi\). Indeed, on the chosen side of 1,
+\(\Psi_r(x)=C_*>0\) determines \(x\) uniquely and real analytically
+in \(r\), since \(\partial_x\Psi_r(x)\ne0\). This branch continues
+from the interval to order zero. On the right, \(\Psi_r\) tends to
+infinity with \(x\) for every \(r<1\). On the left, its limit at
+\(x=0\) is infinite for \(r\le0\) and is \(1/r-1\) for \(0<r<1\),
+increasing as \(r\) decreases to zero. Analyticity across \(r=0\)
+follows from the exponential series. Thus the identity
+\(\partial_xJ_r(x(r))=0\) continues to zero, contradicting the
+strict derivative signs for \(J_0\) in Lemma~\ref{lem:B}.
 
 \paragraph{The cutoff for negative orders.}
 Write \(x_+(r)\) for the largest maximizer of \(J_r\).
@@ -1086,23 +1102,40 @@ and the trivial bound at \(r=p\). This proves the cutoff assertion.
 
 \section{Equality at finite size}\label{sec:finite}
 
-There is also an obstruction to equality on a fixed chain. A
-nonconstant extremizer for a sharp integrated bound would produce
-two heat trajectories, one forward and one backward. The backward
-trajectory would have a component that vanishes to infinite order
-at a finite time.
+If a common schedule achieves the true time, an extremizer for the
+endpoint comparison must also be extremal at each intermediate order.
+This forces a second trajectory, running backward in time. Analytic
+continuation rules out such a pair of trajectories unless the spectral
+test already determines the time.
 
-\begin{theorem}[Equality criterion]\label{thm:finite}
+\begin{theorem}[Equality criteria]\label{thm:finite}
 Let \(L\) be an irreducible reversible generator on a finite space
 with at least two states and spectral gap \(\lambda\). For finite
-\(q<p<1\),
-\[
+\(q<p<1\), put \(t_{\rm sp}(r)=(2\lambda)^{-1}\log((1-r)/(1-p))\).
+Then
+\begin{align*}
+ T^-_{p,q}(L)=T^{\rm ran}_{p,q}(L)
+ &\quad\Longleftrightarrow\quad
+ t_{\rm sp}\text{ is admissible on heat trajectories},\\
  T^-_{p,q}(L)=\int_q^p B_r(L)\dd r
- \quad\Longleftrightarrow\quad
- B_r(L)=\frac1{2\lambda(1-r)}\quad\text{for all }r\in[q,p].
+ &\quad\Longleftrightarrow\quad
+ B_r(L)=\frac1{2\lambda(1-r)}\quad(q\le r\le p).
+\end{align*}
+Either equality forces \(T^-_{p,q}(L)=t_{\rm sp}(q)\).
+
+The following conditions on \(L\) are equivalent.
+\begin{enumerate}
+\item \(\pi F^3=0\) for every \(F\) with \(LF=\lambda F\).
+\item For some \(0<\eta<1\), whenever \(-\eta<q<p<\eta\),
+\[
+ T^-_{p,q}(L)=T^{\rm ran}_{p,q}(L)=\int_q^p B_r(L)\dd r=t_{\rm sp}(q).
 \]
-In particular, the time is strictly smaller than the integral on
-every slice with \(1\le k<n/2\).
+\item \(T^-_{p,q}(L)=t_{\rm sp}(q)\) for some nonconjugate pair.
+\item \(T^-_{p,q}(L)=T^{\rm ran}_{p,q}(L)\) for some pair.
+\end{enumerate}
+In particular on every slice with \(1\le k<n/2\) the heat-flow
+bound is strict for every pair, and the spectral lower bound is
+strict off conjugacy.
 \end{theorem}
 
 \begin{proof}
@@ -1126,11 +1159,21 @@ For a density \(h\), \(\Ent(h)\le C_\pi\Var(\sqrt h)\), since
 \(\pi(\sqrt h-1)^2=2(1-\pi\sqrt h)\le2\Var(\sqrt h)\).
 Apply Poincar\'e, using the logarithmic estimate of
 Proposition~\ref{prop:upper} at zero. The costs are lower
-semicontinuous as suprema of continuous functions of \(r\), so
-equality in the first bound almost everywhere implies equality
-everywhere. By \eqref{eq:integrate} it suffices to rule out
+semicontinuous as suprema of continuous functions of \(r\). Thus
+equality in the spectral bound on the costs almost everywhere implies
+equality everywhere.
+
+A small perturbation along the same eigenfunction lies in the range
+of \(H_t\) on positive inputs for every finite \(t\), with the
+allowable size depending on \(t\). Hence every admissible schedule
+has \(b(r)\ge 1/[2\lambda(1-r)]\) almost everywhere. If
+\(T^{\rm ran}_{p,q}(L)=t_0\), any minimizing sequence of schedules
+converges uniformly to \(t_{\rm sp}\). Monotonicity of each moving
+mean passes to this limit by continuity, so \(t_{\rm sp}\) is itself
+admissible. Together with \eqref{eq:integrate} these observations
+reduce both equivalences to excluding
 \[
- T:=T^-_{p,q}(L)=\int_q^p B_r(L)\dd r>t_0.
+ T:=T^-_{p,q}(L)=T^{\rm ran}_{p,q}(L)>t_0 .
 \]
 
 Take violating inputs of mean one at positive times increasing
@@ -1146,20 +1189,30 @@ The limit cannot be constant. For centered \(v\to0\),
 \]
 uniformly near \(T\), by finite dimensionality and the spectral gap.
 
-Rescale \(f\) so the common mean is 1 and put \(u(t)=H_t f\).
-Then \(\pi f>1\). Set \(t(r)=\int_r^p B_v(L)\dd v\).
-Every subinterval gives an admissible norm comparison, so
-\(M_r(u(t(r)))=1\) throughout. Here the first comparison extends to a possible boundary input by
-continuity. For \(0<t<T\) write \(r(t)\) for
-the inverse schedule. Fix \(0<a<t<T\). The function
+In fact \(f>0\). If \(p\le0\) this follows from \(M_p(f)>0\).
+For \(0<p<1\), raising a zero entry to \(\eps\) increases \(M_p(f)\)
+by order \(\eps^p\) but changes \(M_q(H_T f)\) by only \(O(\eps)\).
+Admissibility extends by continuity to all such boundary tests.
+
+Rescale \(f\) so the common power mean is 1 and put \(u(t)=H_t f\).
+Then \(\pi f>1\). Let \(t_j\) be admissible schedules with
+\(t_j(q)\to T\). For each \(r\in[q,p]\),
 \[
- g\longmapsto M_{r(t)}(H_{t-a}g)-M_{r(a)}(g)
+ 1\le M_r(u(t_j(r)))\le M_q(u(t_j(q)))\longrightarrow 1.
 \]
-has an interior minimum zero at \(u(a)\). At mean one the gradient
-of \(M_r\) in the stationary inner product is \(u^{r-1}\), also
-at zero order. Reversibility and invertibility give
+Since \(u(t)\) is nonconstant by invertibility, \(M_r(u(t))\)
+increases strictly with \(t\) by \eqref{eq:deriv}. Thus \(t_j(r)\)
+converges to the unique \(t(r)\in[0,T]\) giving mean 1. This function
+is continuous and strictly decreasing by strict monotonicity in
+both variables. For every positive \(g\), passage to the limit gives
+\(M_r(H_{t(r)}g)\ge M_p(g)\), with equality at \(g=f\).
+The gradient of \(M_r\) at a vector of \(r\)-mean 1 in the stationary
+inner product is its \((r-1)\)-st power, also at order zero.
+Differentiating at this interior minimum and using reversibility gives
+\(H_{t(r)}u(t(r))^{r-1}=f^{p-1}\). With \(r(t)\) the inverse of
+\(t(r)\) we obtain
 \begin{equation}\label{eq:backward}
- u(t)^{r(t)-1}=\exp((t-a)L)\,u(a)^{r(a)-1}.
+ u(t)^{r(t)-1}=\exp(tL)\,f^{p-1}\qquad(0<t<T).
 \end{equation}
 
 The minimum of \(u(t)\) increases strictly to \(\pi f\), since
@@ -1183,16 +1236,75 @@ of \eqref{eq:backward} is therefore \(O(e^{-c''/(t_*-t)})\).
 The right side is analytic at \(t_*\), so that component must
 vanish identically, contradicting positivity.
 
-Finally, for \(\eps=k/n<1/2\) the quotient in \eqref{eq:lower}
-at \(x=1+z\) is
+\paragraph{The cubic obstruction.}
+Conditions 3 and 4 each imply 1. Indeed for a gap eigenfunction
+\(F\), the coefficient of \(z^3\) in
+\(M_q(H_{t_{\rm sp}(q)}(1+zF))-M_p(1+zF)\) is
 \[
- \frac1{2(1-r)}
- \left(1+\frac{r(1-2\eps)}6z+O_{r,\eps}(z^2)\right).
+ \tfrac16(1-p)\big[(2-q)\rho_0-(2-p)\big]\,\pi F^3 .
 \]
-Indeed, \(\psi(1+w)=w^2/2-w^3/6+O(w^4)\) in the correction
-factor, and \eqref{eq:expand} supplies the other term.
-For every \(r\ne0\) this exceeds the spectral value on one side
-of 1, proving the claim.
+The lower terms vanish and the bracket is nonzero off conjugacy by
+Lemma~\ref{lem:scalar}. This proves necessity in 3. For 4, let
+\(F\ne0\). At \(1+zF\) and \(r\ne0\) the quotient in
+\eqref{eq:cost} is
+\begin{equation}\label{eq:cubic}
+ \frac1{2\lambda(1-r)}
+ \left(1+\frac{rz}{6}\frac{\pi F^3}{\pi F^2}+O_{r,F}(z^2)\right).
+\end{equation}
+Expand the numerator as \(\pi\psi((1+zF)^r)-\psi(\pi(1+zF)^r)\)
+and use \(LF=\lambda F\) in the denominator. If \(\pi F^3\ne0\)
+this beats the spectral value arbitrarily close to 1 at each nonzero
+order. Such inputs belong to the positive heat range at every
+fixed finite time by invertibility and continuity of the inverse
+at 1. Thus \(t_{\rm sp}\) cannot be admissible. On the slice take
+\(F=\ind_{\{1\in S\}}-\eps\), \(\eps=k/n\). The moment ratio
+in \eqref{eq:cubic} is \(1-2\eps\), proving the strict assertions.
+
+\paragraph{Why the obstruction suffices near zero.}
+For \(s>1\) put \(\Phi_s=Q_s/[s(s-1)]\), and put
+\(\Phi_1(x,y)=(x-y)\log(x/y)\), the continuous limit.
+Let \(D_s(h)\) be the sum of \(\Phi_s(h(x),h(y))\) over ordered
+pairs \(x\ne y\) with weights \(\pi(x)(-L_{xy})/2\).
+For \(r<1,\ r\ne0\),
+\[
+ s=\max(1/r,1-1/r),\qquad s(s-1)=(1-r)/r^2 .
+\]
+By \(Q_s=Q_{1-s}\) and the change of density in Lemma~\ref{lem:B},
+\((1-r)B_r(L)\) is the best coefficient bounding \(\Ent(h)\) by
+a multiple of \(D_s(h)\). As \(r\to0\) the parameter \(s\) diverges.
+
+Suppose 1 holds. For a positive density \(h=1+z\), put
+\(\|z\|^2=\pi z^2\). We claim
+\[
+ D_1(h)-2\lambda\Ent(h)\ge -C_L\|z\|^4.
+\]
+Near 1, write \(z=F+w\) with \(F\) its orthogonal projection onto
+the gap eigenspace. The quadratic term is \(\ip{w}{(L-\lambda I)w}\),
+which dominates \(c_L\|w\|^2\) on the centered complement.
+The cubic term on \(F\) alone is \(-\lambda\pi F^3/6=0\).
+Thus the whole cubic term is \(O_L(\|z\|^2\|w\|)\), which gives
+the claim by completing the square. Away from 1 use \(D_1\ge0\)
+and boundedness of the entropy.
+
+In the hyperbolic cosine series above, the coefficient of each
+even power after division by \(\omega=s(s-1)\) is proportional to
+\(((1+4\omega)^j-1)/\omega\) for some \(j\ge1\).
+Its coefficients in \(\omega\) are nonnegative. Hence for \(s\ge2\)
+\[
+ \Phi_s-\Phi_1\ge \tfrac12\omega(\Phi_2-\Phi_1).
+\]
+For \(0<x,y\le M=1/\min_i\pi(i)\),
+\(\Phi_2-\Phi_1\ge (x-y)^4/(6M^3)\). In fact after division
+by \((x-y)^2\) the difference is the average of \(1/t\) at the
+endpoints minus its integral average between them. Subtract
+\(t^2/M^3\) from \(1/t\) and use convexity, with equality of the
+original bound at \(x=y\). By connectedness the edge sum of fourth
+powers dominates \(c_L\|z\|^4\) on centered vectors by compactness
+of the unit sphere. This proves \(D_s(h)\ge2\lambda\Ent(h)\)
+for all large enough \(s\), uniformly in \(h\).
+At zero the logarithmic Poincar\'e argument of
+Proposition~\ref{prop:upper} gives \(B_0(L)=1/(2\lambda)\).
+The spectral bounds now give 2, which implies both 3 and 4.
 \end{proof}
 
 \section{Power-entropy costs at positive density}\label{sec:dense}
@@ -1219,7 +1331,7 @@ Over the full range of ranks we have
 \begin{equation}\label{eq:allranks}
  \sup_{\substack{1\le k<n\\ r\le1}}
  \left|\widehat B_r(\LL_k)-\widehat A_r(k/n)\right|
- \longrightarrow 0\qquad(n\to\infty).
+ =O\!\left(\frac{\log\log n}{(\log n)^2}\right)\qquad(n\to\infty).
 \end{equation}
 For fixed finite \(q<p<1\), \eqref{eq:dense} gives an error of
 \(O_{\delta,p,q}(\log n/n)\) also for the unnormalized costs
@@ -1233,19 +1345,20 @@ In particular, with \(t_0=\frac12\log((1-q)/(1-p))\),
 
 \subsection{The binary constant}
 
+There are two scales in the proof. To obtain \eqref{eq:dense} we
+keep the excess in the binary inequality and use it to pay for a
+covariance term. To reach densities tending to zero we instead
+track the cost of truncating the log odds. A different truncation,
+this time of the likelihood ratio of a marked member, handles the
+smallest ranks.
+
 The case \(r=0\) in \eqref{eq:dense} follows from the gap-one
-calculation in Proposition~\ref{prop:upper}. For \(r<1,\ r\ne0\) put
-\[
- s=\max(1/r,1-1/r),\qquad
- \Phi_s(x,y)=\frac{Q_s(x,y)}{s(s-1)} .
-\]
-At \(r=1\) take \(s=1\) and
-\(\Phi_1(x,y)=(x-y)\log(x/y)\), the continuous limit.
-For these nonzero \(r<1\) the symmetry \(Q_s=Q_{1-s}\) and
-\(s(s-1)=(1-r)/r^2\) show that \(\widehat B_r\) is the optimal
-coefficient for entropy relative to the edge energy with integrand
-\(\Phi_s\). This holds at \(r=1\) by definition. We will work
-uniformly for \(1\le s<\infty\).
+calculation in Proposition~\ref{prop:upper}. For \(r<1,\ r\ne0\)
+we use \(s,\Phi_s,D_s\) from the proof of Theorem~\ref{thm:finite}.
+At \(r=1\) use \(s=1\), so \(D_1(h)=\EE_L(h,\log h)\).
+Thus \(\widehat B_r\) is the optimal coefficient for entropy
+relative to \(D_s\) in both cases. We work uniformly for
+\(1\le s<\infty\).
 For \(a,b\in(0,1)\) define
 \[
  d(a,b)=a\log\frac ab+(1-a)\log\frac{1-a}{1-b},\qquad
@@ -1610,132 +1723,520 @@ Combining the identities yields
 \end{align*}
 Here \(\E V_m\le C(m-1)D_n/(n-1)\), and the weights
 \((m-1)/(m(n-1))\) sum to at most one.
-This proves \eqref{eq:dense}. Finally \(g_s(b)=g_s(1-b)\). Lemma~\ref{lem:profile}
+This proves \eqref{eq:dense}. Also \(g_s(b)=g_s(1-b)\). Lemma~\ref{lem:profile}
 gives \(1/g_s(\theta)=1/2+O_\delta((\theta-1/2)^2)\).
 Dividing by \(1-r\) for \(r\in[q,p]\), integrating and using
 the spectral test proves \eqref{eq:half}.
 
-\paragraph{Uniformity down to rank one.}
-By complementation suppose \(\theta\le1/2\). For \(r\ne0\) write
+\paragraph{Allowing the density to vary.}
+First, the binary rate is uniformly Lipschitz in the log odds.
+\begin{equation}\label{eq:logit}
+ |g_s(b')-g_s(b)|\le C|\ell(b')-\ell(b)| .
+\end{equation}
+Shift the log odds of both \(a,b\) by \(v=\ell(b')-\ell(b)\)
+to obtain \(a',b'\). Each argument of \(\Phi_s\) in \(F_s\)
+is multiplied by
+\[
+ \frac{e^v}{(1-a+ae^v)(1-b+be^v)}\in[e^{-|v|},e^{|v|}].
+\]
+The same bounds hold for the ratio of the two divergences. In \(d(a,b)=\int_b^a(\ell(x)-\ell(b))\dd x\) the integrand
+is unchanged under this substitution and the Jacobian lies in
+the indicated interval. Take infima and use \(1\le g_s\le2\).
+
+Let \(u\) be large, \(\xi=e^{-u/100}\). We prove that for
+\(2\xi\le\theta\le1-2\xi\),
+\begin{equation}\label{eq:vary}
+ \widehat B_r(\LL_k)-\widehat A_r(\theta)
+ \le C\left(e^{-u/16}+e^{6u}/\sqrt n\right).
+\end{equation}
+On a conditional slice with \(\xi\le\alpha\le1-\xi\) we will show
+\begin{equation}\label{eq:varylocal}
+ g_s(\alpha)\sum_i d(a_i,\alpha)
+ \le(1+C e^{-u/16})D+C e^{6u}\big(V/m+V\sqrt{R/m}\big).
+\end{equation}
+We may assume \(D\le2\sum_i d(a_i,\alpha)\le2m\), since otherwise
+the desired local bound holds without error. The last inequality
+uses \(d(a,\alpha)\le(a-\alpha)^2/[\alpha(1-\alpha)]\) and
+\(V\le m\alpha(1-\alpha)\).
+
+Clip \(\ell(a_i)\) to \([\ell(\alpha)-u/s,\ell(\alpha)+u/s]\)
+and denote the resulting probabilities by \(b_i\), with mean \(\beta\).
+We claim
+\begin{align}
+ \sum_i(a_i-b_i)^2&\le C e^{-u/4}D,\notag\\
+ \sum_i\big(d(a_i,\alpha)-d(b_i,\alpha)\big)&\le C e^{-u/8}D.
+ \label{eq:clipvar}
+\end{align}
+For \(1\le s\le2\), each clipped endpoint is within
+\(\xi^{-1}e^{-u/2}\) of 0 or 1. At most \(4V/\xi^2\) sites are
+clipped, since their distance from \(\alpha\) is at least \(\xi/2\).
+The change in \(d\) at each is at most
+\(C u\xi^{-1}e^{-u/2}\), by integrating
+\(\ell(x)-\ell(\alpha)\) over the corresponding end interval.
+Use \(V\le CD\). For \(s\ge2\), on a clipped site the absolute
+log ratio \(w\) of the two arguments of \(\Phi_s\) in
+\(F_s(a_i,\alpha)\) satisfies \((s-1)w\ge u/2\).
+The proof of \eqref{eq:growth}, retaining the exponential
+\(e^{(s-1)w/2}\), gives
+\(F_s(a_i,\alpha)\ge c e^{u/4}(a_i-\alpha)^2\).
+Now use \(\sum_i F_s(a_i,\alpha)\le2D\) from the preceding
+pair sum and \(d(a_i,\alpha)\le 2(a_i-\alpha)^2/\xi\).
+This proves \eqref{eq:clipvar}.
+
+In particular \(m(\beta-\alpha)^2\le C e^{-u/4}D\), so
+\(|\beta-\alpha|\le C e^{-u/8}\le\xi/2\).
+By \eqref{eq:logit}, \eqref{eq:clipvar} and the identity used in
+\eqref{eq:clipping} for changing the reference mass,
+\[
+ \sum_i F_s(b_i,\beta)
+ \ge g_s(\alpha)\sum_i d(a_i,\alpha)-C e^{-u/16}D .
+\]
+Here we used \(\sum_i d(a_i,\alpha)\le2D\) and
+\(m d(\beta,\alpha)\le C e^{-u/4}D/\xi\).
+
+Repeat the tangent summation \eqref{eq:tangent} without absorbing
+the covariance term. On the clipping interval
+\(\ell'\le C e^u/\xi\) and \(|K''|\le C(1+u)e^{2u}\) for all
+log-odds differences there. Thus the mixed difference of the kernel
+is bounded by \(C e^{6u}|b_i-\beta||b_j-\beta|\).
+The product identity and the same diagonal and off-diagonal estimates
+as in Lemma~\ref{lem:local} give
+\[
+ \sum_i F_s(b_i,\beta)\le D+
+ C e^{6u}\big(V/m+V\sqrt{R/m}\big).
+\]
+This proves \eqref{eq:varylocal}. In \eqref{eq:reveal} the new
+error is summable by Cauchy--Schwarz.
+\[
+ \sum_{m=2}^n\frac{\E[V_m\sqrt{R_m/m}]}m
+ \le\left(\sum_m\frac{\E V_m^2}{m^2}\right)^{1/2}
+     \left(\sum_m\frac{\E R_m}m\right)^{1/2}
+ \le C D_n/\sqrt n .
+\]
+Indeed \(V_m^2\le m V_m\), and the second sum is controlled by
+\eqref{eq:varstep}. In \eqref{eq:edgeavg} use \(f=1/g_s\) on
+\([\xi,1-\xi]\) and \(f=2\) outside. By \eqref{eq:logit} and the
+distance of \(\theta\) from the ends of that interval,
+\(|f(x)-f(\theta)|\le C|x-\theta|/\xi\) for all \(x\in[0,1]\).
+The resulting error is \(O(D_n/(\xi\sqrt n))\) by the variance
+bound following \eqref{eq:edgeavg} and summation of \(m^{-1/2}\).
+These estimates prove \eqref{eq:vary}.
+
+\paragraph{Small ranks.}
+By complementation take \(\theta\le1/2\). For \(r\ne0\) put
 \[
  H_s(x)=\frac{\psi(x)}{\Phi_s(x,1)},\qquad H_s(1)=1/2 .
 \]
-Here \(x\) is a density ratio. For \(r<1\) we have
-\(\sup_x H_s(x)=(1-r)B(r)\) by \eqref{eq:J}, with \(x=u^r\)
-in place of the input ratio \(u\). As \(H_s\le H_1\le1\),
-Proposition~\ref{prop:upper} yields
-\[
- \widehat B_r(\LL_k)\le (1-\theta)^{-1}\sup_{x>0} H_s(x).
-\]
-At \(r=1\) this follows by taking \(r\uparrow1\) at each fixed
-positive density, since \(\sup H_1=1\).
+For \(r<1\) this is \((1-r)J_r(x^{1/r})\). The density of a
+uniformly marked member on a slice of rank \(j\) on \(N\) sites
+is at most \(N/j\). It is the tilted probability of membership
+divided by \(j/N\). Thus in the resampling step of
+Proposition~\ref{prop:upper} the scalar inequality is needed only
+up to this ratio. With \(N_j=n-k+j\), the same iteration gives
+\begin{equation}\label{eq:cap}
+ \widehat B_r(\LL_k)
+ \le\frac nk\sum_{j=1}^k \frac1{N_j}
+             \sup_{0<x\le N_j/j}H_s(x).
+\end{equation}
+This also holds at \(r=1\). At a mean-one density \(h\) the
+resampling energy is then \(\E[(h-1)\log h]=\E\Phi_1(h,1)\),
+and convexity and homogeneity still apply.
 
-It suffices to test \(1\le x\le X=\theta^{-1/2}\) up to an error
-of \(1/\log X\). Indeed \(H_s(x)\le H_1(x)\le1/2\) for \(x<1\),
-as \(H_1(x)=x/(x-1)-1/\log x\) is increasing by
-\(2|\sinh(w/2)|\ge |w|\), \(w=\log x\). For \(s>1\), \(w>0\),
+We compare each truncated supremum with the same binary test.
+The function \(H_1(x)=x/(x-1)-1/\log x\) increases from 0 to 1
+by \(2|\sinh(w/2)|\ge|w|\), \(w=\log x\). For \(s>1\), \(w>0\),
 \[
  \frac{\Phi_s(x,1)}{\Phi_1(x,1)}
   =\frac{\sinh(sw/2)}{s\sinh(w/2)}
    \frac{\sinh((s-1)w/2)}{(s-1)w/2}
 \]
-is increasing in \(w\), since \(z\coth z\) increases for \(z>0\).
-Thus \(H_s(x)-H_s(X)\le 1-H_1(X)\le1/\log X\) for \(x>X\),
-also when \(s=1\).
-
-For \(1<x\le X\) the binary test with density proportional to
-\((x,1)\) gives
+increases in \(w\), since \(z\coth z\) increases for \(z>0\).
+Thus \(H_s(x)\le H_1(x)\le1/2\) for \(x<1\), and for \(x\ge X>1\)
+\[
+ H_s(x)-H_s(X)\le H_1(x)-H_1(X)
+ \le \frac{\log(x/X)}{(\log X)^2}.
+\]
+For \(1<x\le X\) a density proportional to \((x,1)\) gives
 \[
  \widehat A_r(\theta)\ge
  \frac{\theta\psi(x)-\psi(1+\theta(x-1))}
       {\theta(1-\theta)\Phi_s(x,1)}
  \ge H_s(x)-\theta X .
 \]
-The numerator is nonnegative by convexity, so we can drop the
-factor \(1-\theta\) in the denominator for a lower bound.
-Then use \(\psi(1+y)\le y^2\) for \(y\ge0\) and
-\(\Phi_s(x,1)\ge(x-1)\log x\ge(x-1)^2/x\).
-The bound extends to \(x=1\). Thus for every real \(r\le1\),
-including zero where the difference vanishes,
-\[
+Indeed the numerator is nonnegative, \(\psi(1+y)\le y^2\) for
+\(y\ge0\), and \(\Phi_s(x,1)\ge(x-1)\log x\ge(x-1)^2/x\).
+The bound extends to \(x=1\). Taking \(X=\theta^{-1/2}\) and
+using \(1-H_1(X)\le1/\log X\) already gives an error of at most
+\(\theta/(1-\theta)+\sqrt\theta+2/\log(1/\theta)\).
+
+For a sharper estimate write \(L=\log(1/\theta)\) and, for large
+\(L\), take \(X=1/(\theta L^2)\). Then \(\log X\ge L/2\) and
+\(\log((N_j/j)/X)\le 2\log L+\log(k/j)\). The average of
+\(\log(k/j)\) over \(1\le j\le k\) is at most 1 by integration.
+Since \(n/N_j\le1/(1-\theta)\) and \(H_s\le1\),
+\eqref{eq:cap} now gives
+\begin{equation}\label{eq:sparseprofile}
  0\le\widehat B_r(\LL_k)-\widehat A_r(\theta)
- \le \frac{\theta}{1-\theta}+\sqrt\theta+\frac{2}{\log(1/\theta)}
- \qquad(0<\theta\le1/2).
-\]
-Combining this bound near the endpoints with \eqref{eq:dense} on each
-remaining compact interval proves \eqref{eq:allranks}. Since
-\(\widehat A_r\ge1/2\), both comparisons hold also in relative
-error.
+       \le C\frac{\log L}{L^2}.
+\end{equation}
+Finally put \(u=(\log n)/16\) in \eqref{eq:vary}. Its error
+is \(O(n^{-1/256})\). On the remaining ranks after complementation,
+\(L\ge(\log n)/1600-\log 2\), so \eqref{eq:sparseprofile} proves
+\eqref{eq:allranks}. The order zero difference vanishes. Since
+\(\widehat A_r\ge1/2\), both comparisons hold also in relative error.
 \end{proof}
 
-\paragraph{A finite obstruction at half rank.}
-For \(n=4,\ k=2\) Mergen~\cite{Mergen} reports a strict gap
-in the modified inequality. The gap persists for a range of
-power orders and affects the optimal time itself. In fact, if
-\(p<1\) and \(p^2>4(1-p)\), then for all \(q<p\) sufficiently
-close to \(p\),
+\subsection{Local stability at half rank}
+
+At half rank the limiting normalized cost is \(1/2\).
+Mergen~\cite{Mergen} reports strict finite-size gaps for the
+modified inequality at \(n=4,6\). We can locate precisely when
+a violation is possible arbitrarily close to a constant. Write
+\(D_s(h)\) for the normalized energy \(D\) on the full slice, and
+\(\omega=s(s-1)\).
+
+\begin{theorem}[Stability near constants]\label{thm:stability}
+Let \(n=2k\) and \(1\le s<\infty\). There are positive densities
+arbitrarily close to 1 with \(D_s(h)<2\Ent(h)\) exactly in the cases
 \[
- t_0<T^-_{p,q}(\LL_2)<\int_q^p B_r(\LL_2)\dd r .
+ n=4,\quad 0\le\omega<1/4,
+ \qquad\text{or}\qquad
+ n=6,\quad \omega=0 .
 \]
-Give two complementary sets density \(a_\pm=1\pm z+z^2/2\),
-respectively, and the other four density \(b=1-z^2/4\).
-This density \(h\) has mean one and is positive for small \(z\).
-Each exceptional set has four neighbors of density \(b\), so
-the normalized energy is
-\(D_s=(\Phi_s(a_+,b)+\Phi_s(a_-,b))/6\).
-Taylor expansion gives
+In every other case \(D_s(h)>2\Ent(h)\) for all sufficiently close
+nonconstant densities, with the neighborhood allowed to depend on
+\(n,s\).
+\end{theorem}
+
+\begin{proof}
+The two-site case follows from Lemma~\ref{lem:profile}. For \(n\ge4\)
+put \(L=\LL_k\), \(\xi_i=2\eta_i-1\). The gap eigenspace consists
+of
 \[
- 2\Ent(h)=\frac{z^2}3+\frac{z^4}{72}+O(z^6),\qquad
- D_s=\frac{z^2}3+\frac{1+4s(s-1)}{144}z^4+O_s(z^6).
+ F=\sum_i a_i\xi_i,\qquad \sum_i a_i=0.
 \]
-Indeed expand \(\psi(1+v)\) through degree four and use
-\(\Phi_1(x,y)=(x-y)\log(x/y)\) for the energy at \(s=1\).
-The hyperbolic sine formula above gives the extra factor
-\(1+s(s-1)\log^2(x/y)/12+O_s(\log^4(x/y))\) for \(\Phi_s\)
-relative to \(\Phi_1\). Both sums are even in \(z\).
-For \(s(s-1)=(1-p)/p^2<1/4\) this gives \(2\Ent(h)>D_s\)
-when \(z\) is sufficiently small and nonzero.
-Thus \(u=h^{1/p}\) has cost quotient strictly above \(1/[2(1-p)]\).
-By \eqref{eq:deriv}, the function
+Indeed by \eqref{eq:grad} each exchange difference of a gap
+eigenfunction is constant on its connected smaller slice. These
+constants add along triples by using a common \((k-1)\)-set
+avoiding the three labels. Hence they are differences of coefficients,
+and subtracting the corresponding linear function leaves a constant.
+The converse follows from the membership test. Since
+complementation changes \(F\) to \(-F\), Theorem~\ref{thm:finite}
+already gives the exact spectral time on an interval about zero
+at each fixed half rank.
+
+Write \(A=\sum_i a_i^2,\ B=\sum_i a_i^4,\ v=\E F^2=nA/(n-1)\).
+The centered square satisfies
+\[
+ L(F^2-v)=\lambda_2(F^2-v),\qquad \lambda_2=2(n-1)/n .
+\]
+Indeed \(L F^2=2F^2-n^{-1}\sum_{i<j}(a_i-a_j)^2(\xi_i-\xi_j)^2\),
+and the sum is \(2nA+2F^2\) since \(\sum_i\xi_i=0\).
+
+Consider \(\mathcal D(h)=D_s(h)-2\Ent(h)\) on mean-one vectors.
+Its quadratic term at 1 in a centered direction \(w\) is
+\(\ip{w}{(L-I)w}\). On the space orthogonal to constants and
+the first eigenspace this is positive definite. Thus for each
+small first component \(zF\) the minimizing complementary component
+\(w\) near zero is analytic in \(zF\) and is \(O(z^2)\).
+Indeed apply the implicit function theorem to the projected gradient,
+whose derivative in the complementary variables is positive definite
+and whose mixed derivative vanishes at zero. Shrinking the neighborhood
+keeps strict convexity in those variables. We may take \(v=1\)
+when varying the direction, so all Taylor remainders are uniform on
+a compact sphere for fixed \(n,s\).
+
+Put \(\mathcal E_4(F)=(2n)^{-1}\sum_{i<j}\E(F-F\circ S_{ij})^4\).
+For a complementary vector \(G\), the coefficient of \(z^4\) in
+\(\mathcal D(1+zF+z^2G)\) is
+\begin{equation}\label{eq:fourth}
+ \ip{G}{(L-I)G}-\tfrac12\ip{G}{L F^2}
+ +\tfrac16\E F^4+\frac{\omega}{12}\mathcal E_4(F).
+\end{equation}
+The cubic term vanishes by \(\E F^3=0\). For \(\omega=0\) expand
+\(\ip{h}{L\log h}-2\E[h\log h]\), using \(LF=F\).
+For the correction use, with \(u=\log(x/y)\), the expansion
+from the hyperbolic sine formula above.
+\[
+ \frac{\Phi_s(x,y)}{\Phi_1(x,y)}
+ =1+\frac{\omega}{12}u^2+
+    \frac{\omega(2\omega-1)}{720}u^4+O_s(u^6).
+\]
+Minimizing \eqref{eq:fourth} gives the leading coefficient of \(w\),
+\[
+ G_*=\frac{\lambda_2}{4(\lambda_2-1)}(F^2-v),
+\]
+which is complementary by symmetry under set complementation.
+The minimum is
+\[
+ \tfrac16\E F^4-\frac{\lambda_2^2}{16(\lambda_2-1)}(\E F^4-v^2)
+        +\frac{\omega}{12}\mathcal E_4(F).
+\]
+
+For distinct indices the expectations of products of two and of
+four spins are \(-1/(n-1)\) and \(3/((n-1)(n-3))\), respectively,
+by multiplying \(\sum_i\xi_i=0\) by one or three distinct spins
+and taking expectations. Expanding and using \(\sum_i a_i=0\) gives
+\[
+ \E F^4=\frac{3n(n-2)A^2-2n^2 B}{(n-1)(n-3)},\qquad
+ \mathcal E_4(F)=\frac4{n-1}(nB+3A^2).
+\]
+For the latter use \(\sum_{i<j}(a_i-a_j)^4=nB+3A^2\).
+The coefficient of \(\E F^4\) in the minimum is negative.
+Both terms involving \(B\) therefore favor \(B=A^2/n\), attained
+precisely for equal magnitudes with balanced signs. The least
+quartic coefficient divided by \(v^2\) is
+\begin{equation}\label{eq:quarticmin}
+ \frac{n-1}{6n^2}\left(\frac{n-6}{n-3}+8\omega\right).
+\end{equation}
+This decides all cases except the two zeros.
+
+For \(n=6,\ s=1\), take a fixed triple and let \(j\) count its
+occupied sites. In increasing order \(j=0,1,2,3\), use the density
+\[
+ \big(1+a(z),1+b(z),1+b(-z),1+a(-z)\big),
+\]
+where
+\[
+ a(z)=3z+\tfrac92 z^2+4z^3,\qquad
+ b(z)=z-\tfrac12z^2-\tfrac43z^3 .
+\]
+The masses are \((1,9,9,1)/20\) and the successive edge weights
+are \((3,12,3)/40\), since the upward rate is \((3-j)^2/6\).
+Thus the density has mean one. Summing \(\Phi_1\) with those edge
+weights and subtracting twice the entropy gives
+\(-11z^6/100+O(z^8)\). More explicitly, replacing the cubic
+coefficients by \(3c,-c\) gives sixth coefficient
+\(3(60c^2-160c+103)/100\) by the series of \(\log(1+x)\).
+Indeed the first component has values \((3,1,-1,-3)\), with
+\(v=9/5\), and the quadratic correction is \(G_*\). The cubic
+perturbation does not affect \eqref{eq:fourth} since
+\((L-I)F=0\). Odd coefficients vanish by symmetry.
+
+For \(n=4\) the balanced direction can be scaled to have values
+\(1,-1\) on two complementary sets and zero elsewhere.
+With the correction \(G_*\) the density values there are
+\(a_\pm=1\pm z+z^2/2\), and the other four equal \(b=1-z^2/4\).
+The energy is \((\Phi_s(a_+,b)+\Phi_s(a_-,b))/6\).
+At \(\omega=1/4\) the preceding series yields
+\[
+ \mathcal D(1+zF+z^2G_*)=\frac{53}{4320}z^6+O(z^8).
+\]
+This is also the sixth coefficient after minimization. In fact,
+complementation fixes the complementary subspace pointwise, since
+the three-dimensional odd subspace is exactly the first eigenspace.
+By uniqueness \(w\) is even in \(z\), so \(w=z^2G_*+O(z^4)\).
+The change in the value is \(O(z^8)\) by stationarity at \(w\).
+The minimized function is even in every direction. Its sixth
+coefficient remains positive in a neighborhood of the finitely
+many normalized balanced directions, and the fourth coefficient
+is bounded away from zero on the rest of the sphere. This proves
+strict local positivity also in this last case.
+\end{proof}
+
+This test is local. For \(n\ge8\) it excludes small perturbations
+at each fixed size but does not identify the global extremizers.
+For \(n=4\), if \(p<1\) and \(p^2>4(1-p)\), then for all \(q<p\)
+sufficiently close to \(p\) we have
+\[
+ t_0<T^-_{p,q}(\LL_2)<T^{\rm ran}_{p,q}(\LL_2)
+       \le\int_q^p B_r(\LL_2)\dd r .
+\]
+Indeed take a violating density at \(\omega=(1-p)/p^2\)
+and put \(u=h^{1/p}\). By \eqref{eq:deriv}, the function
 \(q\mapsto\log M_q(P_{2,t_0}u)-\log M_p(u)\) vanishes at \(q=p\)
-and has left derivative \((2\Ent(h)-D_s)/(2p^2)>0\) there,
-since \(\partial_q t_0|_{q=p}=-1/[2(1-p)]\). Thus \(t_0\) is
-inadmissible for \(q<p\) close to \(p\), proving the first strict
-inequality by closedness. Theorem~\ref{thm:finite} gives the second.
+and has left derivative \((2\Ent(h)-D_s(h))/(2p^2)>0\) there,
+since \(\partial_q t_0|_{q=p}=-1/[2(1-p)]\).
+Thus \(t_0\) is inadmissible for \(q<p\) close to \(p\), proving the
+first strict inequality by closedness. Theorem~\ref{thm:finite}
+gives the second.
 
 \section{Observing a block of labels}\label{sec:block}
 
-The entropy comparison does not by itself identify the optimal
-time at a fixed density away from \(1/2\). We can nevertheless
-identify it for functions of a growing number of labels. Here it
-matters that the norm comparison has constant one. Even a tiny
-multiplicative loss would leave the inequality undecided for
-inputs close to constant.
-
-Write \(T_d\) for the time in \eqref{eq:time} on the slice when
-\(f\) depends only on the occupations of the first \(d\) labels.
-Write \(T_{\rm bit}(\theta)\) for the time at orders \(p,q\)
+For \(1\le d\le n\) let \(T_d\) denote the time in \eqref{eq:time}
+for functions of the occupations of the first \(d\) labels. By symmetry
+this is also the threshold for the class of functions of at most \(d\)
+labels. Write \(T_{\rm bit}(\theta)\) for the time at orders \(p,q\)
 for unit-rate resampling of a Bernoulli variable of mean \(\theta\).
 
-\begin{theorem}\label{thm:block}
-Fix finite \(q<p<1\) and \(0<\delta<1/2\). For
-\(\delta\le\theta=k/n\le1-\delta\) and \(1\le d\le n\),
-\[
- 0\le T_d-T_{\rm bit}(\theta)\le C_{\delta,p,q}\frac{d^2}{n}.
-\]
+\begin{theorem}[Observed labels]\label{thm:block}
+For fixed finite \(q<p<1\), all \(1\le k<n\), \(\theta=k/n\)
+and \(1\le d\le n\),
+\begin{equation}\label{eq:block}
+ 0\le T_d-T_{\rm bit}(\theta)\le C_{p,q}\frac{d-1}{n}.
+\end{equation}
+In particular, if \(d=o(n)\) and \(k/n\to\theta_0\in[0,1]\),
+then \(T_d\to T_{\rm bit}(\theta_0)\), with endpoint limits
+\(T_{\rm bit}(0)=T_{\rm bit}(1)=\tau\).
+As \(k/n\to0\),
+\begin{equation}\label{eq:blockexp}
+ T_d=\tau-c_{p,q}\frac kn+
+ O_{p,q}\left(\frac{k^2}{n^2}+\frac{d-1}{n}\right),
+\end{equation}
+where \(c_{p,q}>0\) off conjugacy and \(c_{p,q}=0\) on it.
+Thus for \(d=o(k)\) the first-order term is the one-bit term.
 \end{theorem}
 
-We use the two-function form of reverse hypercontractivity.
-Kamath and Anantharam~\cite{KA} discuss duality, tensorization
-and semicontinuity for the hypercontractivity ribbon. For the
-static slice, Filmus and Mossel~\cite{FM} compare expectations
-of bounded functions of \(o(n)\) coordinates with those under
-a product law. Here we need a bound for the two-time law that
-is uniform over all positive inputs and independent of the
-alphabet sizes. For a finite joint law \(\mu\) write
-\(\mu(fg)=\E_\mu[f(X)g(Y)]\), taking means of \(f,g\) under their
-respective marginals. Say that \(\mu\) satisfies the comparison at
-\(a,b<1\) if
+Filmus and Mossel~\cite{FM} compare expectations of bounded functions
+of \(o(n)\) coordinates under a static slice and a product law at
+fixed interior density. Here the comparison has constant one and must
+hold for arbitrary positive inputs. Even a small multiplicative error
+would leave inputs near a constant undecided. We work instead with
+the conditional transition of one more bit.
+
+\subsection{Conditioning on both observed words}
+
+Fix \(t>0\). Let \(X,Y\) be the words on the first \(j\) labels
+at times 0 and \(t\) in stationarity, \(0\le j<d\). Denote the
+occupations of label \(i=j+1\) by \(U,V\) at the respective times.
+Write \(N=n-j\), and for a word \(x\) of weight \(|x|\) put
+\[
+ h_1(x)=k-|x|,\qquad h_0(x)=N-h_1(x),\qquad
+ \alpha_x=h_1(x)/N .
+\]
+Only feasible words are considered. The observed word is a Markov
+chain. Each observed zero flips at rate \(h_1(x)/n\), each observed
+one at rate \(h_0(x)/n\), and observed sites exchange at rate \(1/n\).
+Write \(K_t\) for its kernel. Given \(X=x,Y=y\), the two bit
+marginals are Bernoulli with means \(\alpha_x,\alpha_y\), respectively.
+Indeed the transition to \(y\) depends on the starting configuration
+only through \(x\), and the reverse statement follows by reversibility.
+
+Suppose both means are interior. Let \(K^-_t\) be the word kernel
+after deleting one occupied and one vacant unobserved site,
+with denominator still \(n\). Its state space consists of the words
+with \(0<\alpha_x<1\). We claim
+\begin{align}
+ \E[V\mid X=x,Y=y,U]
+   &=\alpha_y+\lambda_{xy}(U-\alpha_x),\notag\\
+ \lambda_{xy}&=e^{-t}\frac{K^-_t(x,y)}{K_t(x,y)}
+ \le e^{-Nt/n}\min_{a=0,1}\frac{h_a(y)}{h_a(x)} .
+ \label{eq:bitkernel}
+\end{align}
+For any other unobserved label \(v\), apply the exponentiated
+\eqref{eq:grad} to the difference of occupations of \(i,v\)
+multiplied by the indicator of word \(y\). At the starting set the
+heat average of this product is the initial occupation difference
+times \(e^{-t}K^-_t(x,y)\). For unequal occupations this is precisely
+the deleted-pair identity, and for equal occupations it follows by
+symmetry. The identity works for all \(1\le k<n\) by its proof.
+Sum over \(v\), including the zero term at \(i\). On the event
+\(Y=y\) the difference sum is \(N(V-\alpha_y)\), and initially
+it is \(N(U-\alpha_x)\). Division by \(N K_t(x,y)>0\) proves the
+formula.
+
+For the bound, compare the two rate matrices, with nonnegative
+off-diagonal entries. On the smaller state space the total jump rate
+drops by \(j/n\). For each allowed jump \(x\to x'\), the ratio of
+the new rate to the old one is at most \(h_a(x')/h_a(x)\) for
+\emph{each} \(a=0,1\). An internal swap preserves both counts.
+A flip consuming a hidden bit of type \(a\) has rate ratio
+\((h_a(x)-1)/h_a(x)\), and the other count increases. Along any
+path the ratios telescope for either choice of \(a\). The holding
+factors contribute \(e^{jt/n}\). Integrating over the jump times
+and including the additional paths available in the original chain
+gives \eqref{eq:bitkernel}.
+
+Consequently, conditional on \(x,y\), the transition \(U\mapsto V\)
+factors as resampling at bias \(\alpha_x\) for time \(Nt/n\)
+followed by a Markov kernel with mean function
+\[
+ z\longmapsto\alpha_y+e^{Nt/n}\lambda_{xy}(z-\alpha_x),
+ \qquad z\in\{0,1\}.
+\]
+Indeed the two ratio bounds say exactly that these values lie in
+\([0,1]\). The kernel sends the first marginal to the second, so
+Jensen's inequality applies even when the biases differ. If either
+bit is deterministic, the conditional norm comparison holds at every
+time by averaging. Thus
+\begin{equation}\label{eq:prefix}
+ T_d\le \max_{\substack{0\le j<d,\ x\ {\rm feasible}\\0<\alpha_x<1}}
+           \frac{T_{\rm bit}(\alpha_x)}{1-j/n}.
+\end{equation}
+To check the induction, take \(t\) at least the right side, let
+\(Q_{xy}\) be the conditional bit kernel, and let \(g_y(z)=g(y,z)\).
+Then \(M_q^{U\mid x}(Q_{xy}g_y)\ge G(y):=M_p^{V\mid y}(g_y)\).
+Since \(Y\) given \(X,U\) has law \(K_t(X,\cdot)\), concavity gives
+\[
+ M_q^{U\mid x}\left(\sum_y K_t(x,y)Q_{xy}g_y\right)
+     \ge (K_tG)(x).
+\]
+Take the outer \(q\)-mean and apply the comparison for \(j\)
+observations, starting with the empty word. Nested means give
+\(M_p(g)\). This proves \eqref{eq:prefix} at a single common time.
+
+\subsection{Dependence on the bias}
+
+On compact subintervals of \((0,1)\), \(T_{\rm bit}\) is Lipschitz.
+Indeed the kernel from bias \(a\) to bias \(b\) with mean function
+\(z\mapsto b+\lambda(z-a)\) is stochastic for
+\(0\le\lambda\le m(a,b):=\min(b/a,(1-b)/(1-a))\).
+Going from \(a\) to \(b\), resampling at \(b\), and returning to
+\(a\), with maximal slopes on the outside steps, gives resampling
+at \(a\) with the product of the three slopes. By Jensen,
+\[
+ |T_{\rm bit}(a)-T_{\rm bit}(b)|
+ \le -\log\big(m(a,b)m(b,a)\big)=|\ell(a)-\ell(b)|.
+\]
+
+For completeness we derive the endpoint regularity and the one-bit
+expansion of Correia~\cite[Theorem~3]{Correia} in the unoriented
+orders used here. The endpoint values denote limits from nontrivial
+bits. In the conjugate case the threshold is identically \(\tau\)
+by Lemmas~\ref{lem:scalar} and~\ref{lem:rare}. Otherwise put
+\(\eps=\theta\), normalize the two values to have arithmetic mean
+one under the bit law, and write them as
+\(x,y=1-\eps(x-1)/(1-\eps)\), with \(0<x<1/\eps\).
+Let \(h=M_p(x,y)\) under that law. By \eqref{eq:margin} the relevant
+margin at correlation \(\rho\) is
+\[
+ \eps\Delta_\rho(x)+(1-\eps)\Delta_\rho(y)+F_p(h)-F_q(h).
+\]
+For all sufficiently small \(\eps>0\) and \(\rho\) close to \(\rhot\),
+a negative margin requires \(x\) in any prescribed small closed
+neighborhood of \(x_*\) avoiding 1. Indeed outside that neighborhood
+\(\Delta_\rho\ge0\) by the strict curvature at 1, the tail bounds
+and uniqueness in Lemma~\ref{lem:scalar}. If \(y\) is in the
+neighborhood, then \(y<1\) for small \(\eps\), with
+\(\eps x\) bounded below. Thus \(\eps\Delta_\rho(x)\) is bounded
+below by a positive constant by linear growth, while the negative
+part of \(\Delta_\rho(y)\) is uniformly small as \(\rho\to\rhot\).
+
+On this neighborhood divide the margin by \(\eps\). It extends
+analytically to \(\eps=0\) with value \(\Delta_\rho(x)\).
+At \((0,\rhot,x_*)\) the \(x\)-minimum is nondegenerate and the
+\(\rho\)-derivative is \(-A<0\), where
+\(A=-\partial_\rho\Delta_\rho(x_*)|_{\rho=\rhot}\).
+The implicit function theorem applied to the margin after division
+and its \(x\)-derivative gives an analytic zero minimum. It determines the threshold.
+On a sufficiently small neighborhood the quotient
+is strictly convex in \(x\), and increasing \(\rho\) through this
+zero makes the minimum negative. Expanding \(y\) and using
+\(h=1-\eps\Psi_p(x)+O(\eps^2)\) gives
+\[
+ T_{\rm bit}(\eps)=\tau-c_{p,q}\eps+O_{p,q}(\eps^2),\qquad
+ c_{p,q}=\frac{\Delta_{\rhot}''(1)(x_*-1)^2+
+                     (p-q)\Psi_p(x_*)^2}{2\rhot A}>0 .
+\]
+By symmetry the threshold is therefore Lipschitz on the entire
+closed interval with the stated endpoint convention.
+
+\begin{proof}[Proof of Theorem~\ref{thm:block}]
+One label gives the lower bound. For \(j<d\) with \(d-1\le n/2\)
+we have \(|\alpha_x-\theta|\le j/(n-j)\). Use the Lipschitz bound
+and \(T_{\rm bit}\le\tau\) in \eqref{eq:prefix}. If \(d-1>n/2\)
+use the all-input bound \(2(\log 2)I_{p,q}\) at the end of
+Section~\ref{sec:extension}. This proves \eqref{eq:block}, and the
+one-bit expansion gives \eqref{eq:blockexp}.
+\end{proof}
+
+\subsection{Relative perturbations of joint laws}
+
+The preceding argument avoids comparing the full joint law to a
+product. We record a complementary stability estimate that applies
+without a Markov structure. For a finite joint law \(\mu\) write
+\(\mu(fg)=\E_\mu[f(X)g(Y)]\), taking means under the respective
+marginals. Say that \(\mu\) satisfies the comparison at \(a,b<1\) if
 \[
  \mu(fg)\ge M_a(f)M_b(g)\qquad(f,g>0).
 \]
@@ -1747,6 +2248,8 @@ To see this, normalize \(M_{b'}(u)=1\), use
 \(g=u^{b'-1}\). This includes \(b=0\).
 The joint comparison tensorizes by applying it first conditionally
 in one pair of variables and then to the two conditional means.
+See Kamath and Anantharam~\cite{KA} for the hypercontractivity
+ribbon and its semicontinuity properties.
 
 \begin{lemma}\label{lem:perturb}
 Fix \(a,b<1\). There exists \(c_{a,b}>0\) with the following
@@ -1802,11 +2305,10 @@ Finally, writing \(\Gamma_-\) for the negative part,
 for small enough \(\eta/h\), as required.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:block}]
-One label gives the lower bound. We may take \(d^2/n\) sufficiently
-small since the integral bound in Section~\ref{sec:extension}
-bounds all times by \(2(\log 2)I_{p,q}\) after complementation
-if necessary. The block then has full support. Its stationary
+\paragraph{Comparison with product transitions.}
+To see the scale of this perturbation estimate, suppose
+\(\delta\le\theta\le1-\delta\), \(0<\delta<1/2\), and \(d^2/n\)
+is sufficiently small. The block has full support. Its stationary
 probability at a word of weight \(j\) is
 \((k)_j(n-k)_{d-j}/(n)_d\), with falling factorials. Relative
 to the product Bernoulli law this is \(1+O_\delta(d^2/n)\),
@@ -1855,29 +2357,20 @@ Indeed one can first pass from \(p+h\) to \(p\), then from
 \([t_0,\tau+1]\) by the spectral test and Lemma~\ref{lem:scalar}.
 Tensorize and apply Lemma~\ref{lem:perturb} to the stationary
 joint laws at this time, using the two relative comparisons above.
-This proves the upper bound.
-\end{proof}
-
-The same argument shows that \(T_{\rm bit}\) is Lipschitz on
-\([\delta,1-\delta]\). For two nearby parameters \(\theta,\theta'\)
-the stationary one-bit joint probabilities at times in
-\([t_0,\tau+1]\) have ratios \(1+O_\delta(|\theta-\theta'|)\).
-Indeed each entry is either
-\(\theta(1-\theta)(1-e^{-t})\) or the sum of a squared mass and
-\(\theta(1-\theta)e^{-t}\). Use the preceding change of orders with
-\(h=C_{\delta,p,q}|\theta-\theta'|\), apply Lemma~\ref{lem:perturb}
-and interchange the parameters. Hence \(T_d\to T_{\rm bit}(\theta)\)
-whenever \(k/n\to\theta\in(0,1)\) and \(1\le d=o(\sqrt n)\).
+This gives an error \(O_{\delta,p,q}(d^2/n)\) by relative
+perturbation. The improvement in \eqref{eq:block} comes from testing
+the conditional transitions separately.
 
 \paragraph{Scope.}
-The sparse limit holds without a restriction on \(k^2/n\), and
+The sparse limit requires no bound on \(k^2/n\), and
 \eqref{eq:half} determines the limit as \(k/n\to1/2\).
-For \(k/n\to\theta\in(0,1/2)\), \eqref{eq:dense} identifies the
-limiting integrated cost. The optimal time is still undetermined
-for unrestricted inputs at these densities. Even for the membership bit,
-Theorem~\ref{thm:finite} and the binary expansion in its proof
-separate these two quantities.
-The sharp sparse error for growing ranks is also undetermined.
+At a fixed limiting density in \((0,1/2)\), the one-bit time and
+the integrated one-bit cost are distinct by Theorem~\ref{thm:finite}.
+We determine the limiting time for every sublinear block but do
+not identify it for unrestricted inputs at these densities.
+Likewise \eqref{eq:blockexp} gives the sparse first-order term
+for \(d=o(k)\), leaving the unrestricted correction for growing
+ranks undetermined.
 
 \paragraph{Finite checks.}
 The accompanying program checks the heat equation and
@@ -1895,7 +2388,7 @@ Lemmas~\ref{lem:scalar}, \ref{lem:rare}, \ref{lem:extend}
 and~\ref{lem:B}, and Propositions~\ref{prop:one} and~\ref{prop:upper}).
 The archive contains a direct proof of the strict inequality in
 \eqref{eq:sep}. The additional finite-size estimates and all results
-numbered 9--15 are proved on paper and are outside the archive.
+numbered 9--16 are proved on paper and are outside the archive.
 See \texttt{SCOPE.md} in the archive for the statement map and
 replay instructions.
 
@@ -1908,6 +2401,17 @@ Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical 
 
 \begin{thebibliography}{10}
 \raggedright
+
+\bibitem{Cao}
+J.~Cao, S.~Fan, Y.~Han, Y.~Qiu and Z.~Wang.
+Phase transition in optimal hypercontractivity.
+\href{https://arxiv.org/abs/2609.15553}{arXiv:2609.15553}, 2026.
+
+\bibitem{CLS}
+G.-Y.~Chen, W.-W.~Liu and L.~Saloff-Coste.
+The logarithmic Sobolev constant of some finite Markov chains.
+\emph{Ann. Fac. Sci. Toulouse Math.} (6) \textbf{17} (2008), no.~2, 239--290.
+\href{https://doi.org/10.5802/afst.1183}{doi:10.5802/afst.1183}.
 
 \bibitem{Correia}
 T.~Correia.
@@ -1958,9 +2462,9 @@ semigroup method on types.
 
 \bibitem{Mergen}
 G.~Mergen.
-Asymptotics of the modified log-Sobolev constant on the Boolean slice.
+The sharp uniform asymptotic modified log-Sobolev constant on the Boolean slice.
 \emph{Agentic Information Theory}, December 2026.
-Public summary and preprint preview (Table~I).
+Public preprint summary and preview, also cited in~\cite[ref.~9]{Eriksson}.
 
 \bibitem{MOS}
 E.~Mossel, K.~Oleszkiewicz and A.~Sen.

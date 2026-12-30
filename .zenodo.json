@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "title": "Reverse hypercontractivity on sparse slices",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publication_date": "2026-12-28",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>For every fixed pair of finite real orders q &lt; p &lt; 1, the reverse hypercontractivity time on the uniform slice of k-subsets differs from the sharp uniform resampling time by O(k/n) as k/n tends to zero, with k at least one and each pair exchanged at rate 1/n. A coupling of consecutive ranks gives the upper bound. Integrating optimal power-entropy inequalities has a strictly larger limiting cost, even when one restricts to a common time schedule tested only on heat trajectories.</p><p>For every nontrivial rank and all real orders at most one, the normalized power-entropy costs are uniformly asymptotic to those of one membership bit, including at the modified log-Sobolev endpoint. At densities bounded away from zero and one the error is O(log n/n). The comparison determines the limiting optimal time at half rank. At interior densities the threshold for the class of functions of at most d labels is within O(d<sup>2</sup>/n) of the one-bit threshold.</p><p>The archived Lean 4 proofs cover statements 1 through 8. The later statements and additional finite-size refinements have analytic proofs.</p>",
+  "description": "<p>For fixed finite real orders q &lt; p &lt; 1, the reverse hypercontractivity time on uniform k-subsets of n labels differs from the sharp uniform resampling time by O(k/n) as k/n tends to zero, with k at least one and each transposition at rate 1/n. A coupling of heat transitions at consecutive ranks gives the upper bound. Even the best common absolutely continuous schedule tested only on heat trajectories has strictly larger limiting cost.</p><p>For each fixed nontrivial finite irreducible reversible chain the spectral time is exact for every pair of orders sufficiently close to zero if and only if every spectral gap eigenfunction has zero third moment under the stationary law.</p><p>For functions of at most d labels the excess over the one-bit time is O((d−1)/n), uniformly over nontrivial ranks. For all real orders at most one the normalized power-entropy costs differ from those of a single membership bit by O(log log n/(log n)<sup>2</sup>) uniformly over the rank. The error is O(log n/n) at interior densities, including the modified log-Sobolev endpoint. At half rank we determine the limiting time and classify local stability of the spectral entropy inequality.</p><p>The archived Lean 4 supplement covers statements 1 through 8 in the original manuscript. Statements 9 through 16 and the additional finite-size estimates have analytic proofs outside that supplement.</p><p>Corresponding author Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
