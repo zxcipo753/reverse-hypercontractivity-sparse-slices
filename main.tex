@@ -2382,15 +2382,15 @@ margin on selected binary inputs and the entropy quotient in
 have analytic proofs.
 
 \paragraph{Formalization.}
-The accompanying Lean~4 archive covers the statements numbered
-1--8 (Theorems~\ref{thm:slice} and~\ref{thm:cost},
-Lemmas~\ref{lem:scalar}, \ref{lem:rare}, \ref{lem:extend}
-and~\ref{lem:B}, and Propositions~\ref{prop:one} and~\ref{prop:upper}).
-The archive contains a direct proof of the strict inequality in
-\eqref{eq:sep}. The additional finite-size estimates and all results
-numbered 9--16 are proved on paper and are outside the archive.
-See \texttt{SCOPE.md} in the archive for the statement map and
-replay instructions.
+The \href{https://doi.org/10.5281/zenodo.25701359}{archived Lean~4 development}
+proves the 16 displayed results in this paper. These are
+Theorems~\ref{thm:slice}, \ref{thm:cost}, \ref{thm:range}, \ref{thm:finite},
+\ref{thm:dense}, \ref{thm:stability} and~\ref{thm:block},
+Propositions~\ref{prop:one} and~\ref{prop:upper}, and Lemmas~\ref{lem:scalar},
+\ref{lem:rare}, \ref{lem:extend}, \ref{lem:B}, \ref{lem:profile}, \ref{lem:local} and~\ref{lem:perturb}.
+For the bound over all ranks in Theorem~\ref{thm:dense}, the proof uses
+the sufficient threshold \(\log n\ge 10^{10}\) and coefficient \(21{,}000{,}000\).
+Informal remarks and the checks in \texttt{verify.py} lie outside the formalization.
 
 \clearpage
 \section*{Author contributions and use of AI}
