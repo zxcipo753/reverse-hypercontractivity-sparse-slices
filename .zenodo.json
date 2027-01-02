@@ -2,8 +2,11 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "title": "Reverse hypercontractivity on sparse slices",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "publication_date": "2026-12-28",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,22 +17,34 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>For fixed finite real orders q &lt; p &lt; 1, the reverse hypercontractivity time on uniform k-subsets of n labels differs from the sharp uniform resampling time by O(k/n) as k/n tends to zero, with k at least one and each transposition at rate 1/n. A coupling of heat transitions at consecutive ranks gives the upper bound. Even the best common absolutely continuous schedule tested only on heat trajectories has strictly larger limiting cost.</p><p>For each fixed nontrivial finite irreducible reversible chain the spectral time is exact for every pair of orders sufficiently close to zero if and only if every spectral gap eigenfunction has zero third moment under the stationary law.</p><p>For functions of at most d labels the excess over the one-bit time is O((d−1)/n), uniformly over nontrivial ranks. For all real orders at most one the normalized power-entropy costs differ from those of a single membership bit by O(log log n/(log n)<sup>2</sup>) uniformly over the rank. The error is O(log n/n) at interior densities, including the modified log-Sobolev endpoint. At half rank we determine the limiting time and classify local stability of the spectral entropy inequality.</p><p>The Lean 4 development proves the 16 displayed results (1–16). For the bound over all ranks in Theorem 11, the proof uses the sufficient threshold log n ≥ 10<sup>10</sup> and coefficient 21,000,000. Informal remarks and the checks in verify.py are outside the formalization.</p><p>Corresponding author Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
-  "license": "cc-by-4.0",
-  "access_right": "open",
-  "language": "eng",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Qian Peng is the sole corresponding author (qianpeng@student.unimelb.edu.au).",
+  "description": "First released on December 28, 2026 (v1.0.0 DOI: 10.5281/zenodo.25701360) and expanded on December 30, 2026 (v1.1.0 DOI: 10.5281/zenodo.25780767). Subsequent updates through v1.1.2 on GitHub added the half-rank local stability classification (Theorem 14), the near-zero spectral criterion (Theorem 10), the sharpened O((d - 1)/n) block bound (Theorem 15), and the Lean 4 formalization of the 16 numbered results. Version 1.1.3 (2027-01-02) is the first Zenodo deposit containing those expanded results alongside expository revisions and the updated companion Lean 4 archive. The companion Lean 4 archive replaces the original supplement covering results 1–8 retained in the preceding Zenodo deposit.\n\nFor the exchange walk on uniform k-subsets of n labels, let each unordered pair exchange at rate 1/n. For fixed finite real orders q < p < 1, the reverse hypercontractivity time differs from the sharp uniform resampling time by O(k/n) as k/n tends to zero with k >= 1. A coupling at consecutive ranks gives the upper bound even when k^2/n diverges. Among common absolutely continuous schedules that make power means monotone along every heat trajectory, the infimum of the times has a strictly larger limit. On a fixed nontrivial finite irreducible reversible chain, the spectral time is exact for every pair of orders sufficiently close to zero precisely when every gap eigenfunction has zero third moment under the stationary law. For functions of at most d labels, the excess over the one-bit time is O((d - 1)/n) at every nontrivial rank. For real orders r <= 1 the normalized power-entropy costs agree with the one-bit costs up to O(log log n / (log n)^2) uniformly over ranks and orders, and up to O(log n / n) at interior densities, including the modified log-Sobolev endpoint. At half rank, for normalized edge-energy parameter s >= 1, local violations of the spectral entropy bound occur precisely at n = 4 with s(s - 1) < 1/4 and at n = 6 with s = 1.\n\nA companion Lean 4 archive (slice-reverse-hypercontractivity-lean4-v113.tar.gz) rooted at SliceRevHyper.lean formalizes the numbered theorems, propositions, and lemmas against this manuscript, alongside verify.py checking finite identities and numerical comparisons.",
   "keywords": [
     "reverse hypercontractivity",
     "Bernoulli-Laplace diffusion",
     "Johnson graph",
     "exclusion process",
-    "power-entropy inequalities"
+    "power-entropy inequalities",
+    "Lean 4"
   ],
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/reverse-hypercontractivity-sparse-slices",
-      "relation": "isSupplementTo",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25780767",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
     }
   ]
 }
